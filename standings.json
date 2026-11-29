@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795957380629,
+  "updated": 1795957834310,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -61,6 +61,15 @@
     },
     {
       "name": "Arvin",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Bern",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -222,6 +231,15 @@
       "buchholz": 0
     },
     {
+      "name": "Mimey",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
       "name": "MJ",
       "games": 0,
       "wins": 0,
@@ -286,9 +304,20 @@
     }
   ],
   "live": {
-    "courts": [],
-    "upcoming": [
+    "courts": [
       {
+        "num": 1,
+        "a": [
+          "Biboy",
+          "Arian"
+        ],
+        "b": [
+          "Justin",
+          "Maymay"
+        ]
+      },
+      {
+        "num": 2,
         "a": [
           "Arvin",
           "Al"
@@ -299,15 +328,17 @@
         ]
       },
       {
+        "num": 3,
         "a": [
-          "Biboy",
-          "Arian"
+          "Pau",
+          "Bern"
         ],
         "b": [
-          "Justin",
-          "Maymay"
+          "Honey",
+          "Gelo"
         ]
       }
-    ]
+    ],
+    "upcoming": []
   }
 }
