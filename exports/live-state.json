@@ -195,6 +195,13 @@
       "gender": "female",
       "level": "intermediate-high",
       "created": 1795957730481
+    },
+    {
+      "id": "pifqfbgwe",
+      "name": "Michael",
+      "gender": "male",
+      "level": "advanced-low",
+      "created": 1795958631716
     }
   ],
   "session": {
@@ -346,7 +353,31 @@
         }
       }
     ],
-    "staged": [],
+    "staged": [
+      {
+        "id": "x7kjqqmx8",
+        "a": [
+          {
+            "id": "peibiexm1",
+            "name": "JR"
+          },
+          {
+            "id": "piz9pk4ja",
+            "name": "Mommy Ruby"
+          }
+        ],
+        "b": [
+          {
+            "id": "pnjk04dqh",
+            "name": "Yeye"
+          },
+          {
+            "id": "p5ox5vb10",
+            "name": "Cha"
+          }
+        ]
+      }
+    ],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -355,7 +386,6 @@
     "exclusions": [],
     "checkouts": [
       "pz6fvu9xe",
-      "p5ox5vb10",
       "p7n0f4ec1",
       "pnfnr8iav",
       "pg6zfo6up",
@@ -377,5 +407,5 @@
     }
   },
   "archive": [],
-  "ts": 1795958515818
+  "ts": 1795958668360
 }
