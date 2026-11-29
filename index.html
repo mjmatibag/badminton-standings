@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-11-30.2">
+<meta name="build" content="2026-11-30.3">
 <title>Badminton Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -109,10 +109,13 @@ function fmtTime(ts){
 
 function tableHTML(rows, ended){
   if (!rows || !rows.length) return '<p class="muted center">No standings yet.</p>';
+  // when ended the podium already features the top 3 — table lists #4 onwards
+  const rowNum = new Map(rows.map((r, i) => [r, i + 1]));
+  const shown = ended ? rows.filter(r => r.games === 0 || rowNum.get(r) > 3) : rows;
   return `<div class="tbl"><table>
     <tr><th>#</th><th class="nm">Player</th><th>W–L</th><th>Win%</th><th>Point diff</th><th>Buchholz</th><th>Games</th></tr>
-    ${rows.map((r,i) => `<tr>
-      <td>${ended && r.games > 0 && i < 3 ? MEDALS[i] : (r.games > 0 ? i+1 : '·')}</td>
+    ${shown.map(r => `<tr>
+      <td>${r.games > 0 ? rowNum.get(r) : '·'}</td>
       <td class="nm">${esc(r.name)}</td>
       <td>${r.wins}–${r.losses}</td>
       <td>${r.games ? Math.round(r.winRate*100)+'%' : '—'}</td>
