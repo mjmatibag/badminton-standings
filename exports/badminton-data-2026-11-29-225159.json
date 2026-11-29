@@ -1,0 +1,792 @@
+{
+  "players": [
+    {
+      "id": "po5obpj25",
+      "name": "Aira",
+      "gender": "female",
+      "level": "intermediate-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "p3vjhgis2",
+      "name": "Al",
+      "gender": "female",
+      "level": "intermediate-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "pfk2zzyii",
+      "name": "Arian",
+      "gender": "female",
+      "level": "intermediate-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "p4y5doxvm",
+      "name": "Arvin",
+      "gender": "male",
+      "level": "advanced-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "p5ox5vb10",
+      "name": "Cha",
+      "gender": "female",
+      "level": "intermediate-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pc6j8aejp",
+      "name": "Jai",
+      "gender": "female",
+      "level": "advanced-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pg6zfo6up",
+      "name": "Jastine",
+      "gender": "male",
+      "level": "advanced-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "pgun9b39v",
+      "name": "Jessa",
+      "gender": "female",
+      "level": "advanced-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "paluzrqir",
+      "name": "Joco",
+      "gender": "male",
+      "level": "advanced-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "po3pu1fwn",
+      "name": "Jonah",
+      "gender": "female",
+      "level": "beginner-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "peibiexm1",
+      "name": "JR",
+      "gender": "male",
+      "level": "intermediate-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pk3ed8aq4",
+      "name": "Kenneth",
+      "gender": "male",
+      "level": "intermediate-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "piz9pk4ja",
+      "name": "Mommy Ruby",
+      "gender": "female",
+      "level": "beginner-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "p1wat0hqg",
+      "name": "Maymay",
+      "gender": "female",
+      "level": "advanced-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pjwtx39ny",
+      "name": "Mike",
+      "gender": "male",
+      "level": "advanced-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "ppa4ynqiz",
+      "name": "MJ",
+      "gender": "male",
+      "level": "advanced-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "p9d65y8fd",
+      "name": "Nana",
+      "gender": "female",
+      "level": "beginner-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pnb4r0ltg",
+      "name": "Omar",
+      "gender": "male",
+      "level": "beginner-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "pvs9av12c",
+      "name": "Pau",
+      "gender": "female",
+      "level": "intermediate-low",
+      "created": 1795712298467
+    },
+    {
+      "id": "pnjk04dqh",
+      "name": "Yeye",
+      "gender": "male",
+      "level": "intermediate-high",
+      "created": 1795712298467
+    },
+    {
+      "id": "poeeww1xo",
+      "name": "Justin",
+      "gender": "male",
+      "level": "intermediate-low",
+      "created": 1795956510139
+    },
+    {
+      "id": "p0kfmt8fd",
+      "name": "Biboy",
+      "gender": "male",
+      "level": "intermediate-high",
+      "created": 1795956828223
+    },
+    {
+      "id": "pwgaeomx3",
+      "name": "Honey",
+      "gender": "female",
+      "level": "beginner-high",
+      "created": 1795956840423
+    },
+    {
+      "id": "p63ko0u37",
+      "name": "Gelo",
+      "gender": "male",
+      "level": "intermediate-low",
+      "created": 1795956885744
+    },
+    {
+      "id": "pde1lkh5o",
+      "name": "Archie",
+      "gender": "male",
+      "level": "beginner-low",
+      "created": 1795957305199
+    },
+    {
+      "id": "ptizf9yp9",
+      "name": "Albert",
+      "gender": "male",
+      "level": "beginner-low",
+      "created": 1795957311366
+    },
+    {
+      "id": "p9ug9zxdi",
+      "name": "Bern",
+      "gender": "male",
+      "level": "beginner-high",
+      "created": 1795957700239
+    },
+    {
+      "id": "pb6tw5is9",
+      "name": "Mimey",
+      "gender": "female",
+      "level": "intermediate-high",
+      "created": 1795957730481
+    },
+    {
+      "id": "pifqfbgwe",
+      "name": "Michael",
+      "gender": "male",
+      "level": "advanced-low",
+      "created": 1795958631716
+    },
+    {
+      "id": "p42a64p6q",
+      "name": "Henry",
+      "gender": "male",
+      "level": "beginner-low",
+      "created": 1795958872074
+    },
+    {
+      "id": "pv1eu4ukn",
+      "name": "China",
+      "gender": "female",
+      "level": "beginner-low",
+      "created": 1795960750460
+    },
+    {
+      "id": "p484pxndu",
+      "name": "Manny",
+      "gender": "male",
+      "level": "intermediate-high",
+      "created": 1795963156270
+    }
+  ],
+  "session": {
+    "started": 1795956479494,
+    "ended": false,
+    "champions": [],
+    "matches": [
+      {
+        "id": "x1vbuyo8e",
+        "ts": 1795958398365,
+        "a": [
+          {
+            "id": "p4y5doxvm",
+            "name": "Arvin"
+          },
+          {
+            "id": "p3vjhgis2",
+            "name": "Al"
+          }
+        ],
+        "b": [
+          {
+            "id": "pjwtx39ny",
+            "name": "Mike"
+          },
+          {
+            "id": "pc6j8aejp",
+            "name": "Jai"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 22,
+        "court": 2
+      },
+      {
+        "id": "xs9jpvq1w",
+        "ts": 1795958498990,
+        "a": [
+          {
+            "id": "p0kfmt8fd",
+            "name": "Biboy"
+          },
+          {
+            "id": "pfk2zzyii",
+            "name": "Arian"
+          }
+        ],
+        "b": [
+          {
+            "id": "poeeww1xo",
+            "name": "Justin"
+          },
+          {
+            "id": "p1wat0hqg",
+            "name": "Maymay"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 20,
+        "court": 1
+      },
+      {
+        "id": "xzsnc9lbk",
+        "ts": 1795959176316,
+        "a": [
+          {
+            "id": "pvs9av12c",
+            "name": "Pau"
+          },
+          {
+            "id": "p9ug9zxdi",
+            "name": "Bern"
+          }
+        ],
+        "b": [
+          {
+            "id": "pwgaeomx3",
+            "name": "Honey"
+          },
+          {
+            "id": "p63ko0u37",
+            "name": "Gelo"
+          }
+        ],
+        "scoreA": 24,
+        "scoreB": 35,
+        "court": 3
+      },
+      {
+        "id": "x8ktc1pem",
+        "ts": 1795959765909,
+        "a": [
+          {
+            "id": "ppa4ynqiz",
+            "name": "MJ"
+          },
+          {
+            "id": "po5obpj25",
+            "name": "Aira"
+          }
+        ],
+        "b": [
+          {
+            "id": "paluzrqir",
+            "name": "Joco"
+          },
+          {
+            "id": "pb6tw5is9",
+            "name": "Mimey"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 31,
+        "court": 2
+      },
+      {
+        "id": "xucgmm0fu",
+        "ts": 1795959961125,
+        "a": [
+          {
+            "id": "pnb4r0ltg",
+            "name": "Omar"
+          },
+          {
+            "id": "po3pu1fwn",
+            "name": "Jonah"
+          }
+        ],
+        "b": [
+          {
+            "id": "ptizf9yp9",
+            "name": "Albert"
+          },
+          {
+            "id": "pde1lkh5o",
+            "name": "Archie"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 31,
+        "court": 1
+      },
+      {
+        "id": "xa30hzxm9",
+        "ts": 1795960251484,
+        "a": [
+          {
+            "id": "pnjk04dqh",
+            "name": "Yeye"
+          },
+          {
+            "id": "piz9pk4ja",
+            "name": "Mommy Ruby"
+          }
+        ],
+        "b": [
+          {
+            "id": "p5ox5vb10",
+            "name": "Cha"
+          },
+          {
+            "id": "peibiexm1",
+            "name": "JR"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 32,
+        "court": 3
+      },
+      {
+        "id": "xb0ohfkf6",
+        "ts": 1795960709357,
+        "a": [
+          {
+            "id": "p4y5doxvm",
+            "name": "Arvin"
+          },
+          {
+            "id": "pjwtx39ny",
+            "name": "Mike"
+          }
+        ],
+        "b": [
+          {
+            "id": "pg6zfo6up",
+            "name": "Jastine"
+          },
+          {
+            "id": "pifqfbgwe",
+            "name": "Michael"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 25,
+        "court": 2
+      },
+      {
+        "id": "xysrc877u",
+        "ts": 1795961166363,
+        "a": [
+          {
+            "id": "pc6j8aejp",
+            "name": "Jai"
+          },
+          {
+            "id": "pk3ed8aq4",
+            "name": "Kenneth"
+          }
+        ],
+        "b": [
+          {
+            "id": "pfk2zzyii",
+            "name": "Arian"
+          },
+          {
+            "id": "pgun9b39v",
+            "name": "Jessa"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 28,
+        "court": 1
+      },
+      {
+        "id": "x0i5bw3on",
+        "ts": 1795961260428,
+        "a": [
+          {
+            "id": "p42a64p6q",
+            "name": "Henry"
+          },
+          {
+            "id": "p9ug9zxdi",
+            "name": "Bern"
+          }
+        ],
+        "b": [
+          {
+            "id": "pwgaeomx3",
+            "name": "Honey"
+          },
+          {
+            "id": "po3pu1fwn",
+            "name": "Jonah"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 25,
+        "court": 3
+      },
+      {
+        "id": "xsgzdx4i6",
+        "ts": 1795961789962,
+        "a": [
+          {
+            "id": "p0kfmt8fd",
+            "name": "Biboy"
+          },
+          {
+            "id": "p3vjhgis2",
+            "name": "Al"
+          }
+        ],
+        "b": [
+          {
+            "id": "po5obpj25",
+            "name": "Aira"
+          },
+          {
+            "id": "pb6tw5is9",
+            "name": "Mimey"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 31,
+        "court": 2
+      },
+      {
+        "id": "xr3pqf7mb",
+        "ts": 1795962141613,
+        "a": [
+          {
+            "id": "pvs9av12c",
+            "name": "Pau"
+          },
+          {
+            "id": "poeeww1xo",
+            "name": "Justin"
+          }
+        ],
+        "b": [
+          {
+            "id": "p1wat0hqg",
+            "name": "Maymay"
+          },
+          {
+            "id": "peibiexm1",
+            "name": "JR"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 32,
+        "court": 1
+      },
+      {
+        "id": "xmp2i6jup",
+        "ts": 1795962391179,
+        "a": [
+          {
+            "id": "p63ko0u37",
+            "name": "Gelo"
+          },
+          {
+            "id": "pnb4r0ltg",
+            "name": "Omar"
+          }
+        ],
+        "b": [
+          {
+            "id": "pnjk04dqh",
+            "name": "Yeye"
+          },
+          {
+            "id": "pde1lkh5o",
+            "name": "Archie"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 26,
+        "court": 3
+      },
+      {
+        "id": "xjrtl3yfo",
+        "ts": 1795963187437,
+        "a": [
+          {
+            "id": "pv1eu4ukn",
+            "name": "China"
+          },
+          {
+            "id": "p5ox5vb10",
+            "name": "Cha"
+          }
+        ],
+        "b": [
+          {
+            "id": "piz9pk4ja",
+            "name": "Mommy Ruby"
+          },
+          {
+            "id": "ptizf9yp9",
+            "name": "Albert"
+          }
+        ],
+        "scoreA": 26,
+        "scoreB": 35,
+        "court": 2
+      },
+      {
+        "id": "xjdt76nc1",
+        "ts": 1795963305255,
+        "a": [
+          {
+            "id": "ppa4ynqiz",
+            "name": "MJ"
+          },
+          {
+            "id": "pjwtx39ny",
+            "name": "Mike"
+          }
+        ],
+        "b": [
+          {
+            "id": "p4y5doxvm",
+            "name": "Arvin"
+          },
+          {
+            "id": "paluzrqir",
+            "name": "Joco"
+          }
+        ],
+        "scoreA": 35,
+        "scoreB": 31,
+        "court": 1
+      },
+      {
+        "id": "x5vys9e39",
+        "ts": 1795963402682,
+        "a": [
+          {
+            "id": "pifqfbgwe",
+            "name": "Michael"
+          },
+          {
+            "id": "pk3ed8aq4",
+            "name": "Kenneth"
+          }
+        ],
+        "b": [
+          {
+            "id": "pc6j8aejp",
+            "name": "Jai"
+          },
+          {
+            "id": "pgun9b39v",
+            "name": "Jessa"
+          }
+        ],
+        "scoreA": 27,
+        "scoreB": 35,
+        "court": 3
+      },
+      {
+        "id": "xr77ogo0h",
+        "ts": 1795963919774,
+        "a": [
+          {
+            "id": "pwgaeomx3",
+            "name": "Honey"
+          },
+          {
+            "id": "p42a64p6q",
+            "name": "Henry"
+          }
+        ],
+        "b": [
+          {
+            "id": "p9ug9zxdi",
+            "name": "Bern"
+          },
+          {
+            "id": "po3pu1fwn",
+            "name": "Jonah"
+          }
+        ],
+        "scoreA": 19,
+        "scoreB": 35,
+        "court": 1
+      }
+    ],
+    "courts": [
+      {
+        "id": "xun31bf8r",
+        "num": 1,
+        "match": null
+      },
+      {
+        "id": "xjzqn6lvh",
+        "num": 2,
+        "match": null
+      },
+      {
+        "id": "xfcxhdqx3",
+        "num": 3,
+        "match": null
+      },
+      {
+        "id": "x075bidn4",
+        "num": 4,
+        "match": {
+          "a": [
+            {
+              "id": "pb6tw5is9",
+              "name": "Mimey"
+            },
+            {
+              "id": "pfk2zzyii",
+              "name": "Arian"
+            }
+          ],
+          "b": [
+            {
+              "id": "p3vjhgis2",
+              "name": "Al"
+            },
+            {
+              "id": "po5obpj25",
+              "name": "Aira"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795962964375
+        }
+      }
+    ],
+    "staged": [
+      {
+        "id": "xtleo5ea2",
+        "a": [
+          {
+            "id": "p0kfmt8fd",
+            "name": "Biboy"
+          },
+          {
+            "id": "poeeww1xo",
+            "name": "Justin"
+          }
+        ],
+        "b": [
+          {
+            "id": "p484pxndu",
+            "name": "Manny"
+          },
+          {
+            "id": "pnjk04dqh",
+            "name": "Yeye"
+          }
+        ]
+      },
+      {
+        "id": "x8bhp625g",
+        "a": [
+          {
+            "id": "p5ox5vb10",
+            "name": "Cha"
+          },
+          {
+            "id": "pv1eu4ukn",
+            "name": "China"
+          }
+        ],
+        "b": [
+          {
+            "id": "ptizf9yp9",
+            "name": "Albert"
+          },
+          {
+            "id": "pnb4r0ltg",
+            "name": "Omar"
+          }
+        ]
+      }
+    ],
+    "checkinEnabled": false,
+    "startTime": "",
+    "checkins": {
+      "poeeww1xo": 1795956510139
+    },
+    "exclusions": [
+      {
+        "pid": "pg6zfo6up",
+        "until": "session"
+      }
+    ],
+    "checkouts": [
+      "pz6fvu9xe",
+      "p7n0f4ec1",
+      "pnfnr8iav",
+      "phq12cr4p",
+      "pty6omgbn",
+      "p9d65y8fd"
+    ],
+    "finance": {
+      "split": "pergame",
+      "rate": 0,
+      "hours": 0,
+      "courts": 0,
+      "shuttlePrice": 0,
+      "shuttleCount": 0,
+      "perGame": 45,
+      "paid": {}
+    }
+  },
+  "archive": [],
+  "ts": 1795963919781
+}
