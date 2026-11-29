@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795963940758,
+  "updated": 1795964016592,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -333,6 +333,28 @@
   "live": {
     "courts": [
       {
+        "num": 1,
+        "a": [
+          "Cha",
+          "China"
+        ],
+        "b": [
+          "Albert",
+          "Omar"
+        ]
+      },
+      {
+        "num": 3,
+        "a": [
+          "Biboy",
+          "Justin"
+        ],
+        "b": [
+          "Manny",
+          "Yeye"
+        ]
+      },
+      {
         "num": 4,
         "a": [
           "Mimey",
@@ -344,27 +366,6 @@
         ]
       }
     ],
-    "upcoming": [
-      {
-        "a": [
-          "Biboy",
-          "Justin"
-        ],
-        "b": [
-          "Manny",
-          "Yeye"
-        ]
-      },
-      {
-        "a": [
-          "Cha",
-          "China"
-        ],
-        "b": [
-          "Albert",
-          "Omar"
-        ]
-      }
-    ]
+    "upcoming": []
   }
 }
