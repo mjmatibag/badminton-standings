@@ -858,7 +858,31 @@
       {
         "id": "xjzqn6lvh",
         "num": 2,
-        "match": null
+        "match": {
+          "a": [
+            {
+              "id": "po5obpj25",
+              "name": "Aira"
+            },
+            {
+              "id": "peibiexm1",
+              "name": "JR"
+            }
+          ],
+          "b": [
+            {
+              "id": "p0kfmt8fd",
+              "name": "Biboy"
+            },
+            {
+              "id": "pvs9av12c",
+              "name": "Pau"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795966185416
+        }
       }
     ],
     "staged": [],
@@ -895,6 +919,10 @@
       {
         "pid": "pb6tw5is9",
         "until": "session"
+      },
+      {
+        "pid": "poeeww1xo",
+        "until": "session"
       }
     ],
     "checkouts": [
@@ -920,5 +948,5 @@
     }
   },
   "archive": [],
-  "ts": 1795966094927
+  "ts": 1795966200422
 }
