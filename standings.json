@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795962143302,
+  "updated": 1795962154100,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -21,7 +21,7 @@
       "losses": 0,
       "winRate": 1,
       "pd": 19,
-      "buchholz": 0
+      "buchholz": 1
     },
     {
       "name": "Al",
@@ -39,7 +39,7 @@
       "losses": 0,
       "winRate": 1,
       "pd": 11,
-      "buchholz": 1
+      "buchholz": 2
     },
     {
       "name": "Henry",
@@ -102,7 +102,7 @@
       "losses": 1,
       "winRate": 0.5,
       "pd": 8,
-      "buchholz": 1
+      "buchholz": 2
     },
     {
       "name": "Honey",
@@ -159,16 +159,25 @@
       "buchholz": 1
     },
     {
-      "name": "Cha",
-      "games": 1,
-      "wins": 0,
+      "name": "Pau",
+      "games": 2,
+      "wins": 1,
       "losses": 1,
-      "winRate": 0,
-      "pd": -3,
-      "buchholz": 2
+      "winRate": 0.5,
+      "pd": -8,
+      "buchholz": 1
     },
     {
-      "name": "JR",
+      "name": "Justin",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -12,
+      "buchholz": 1
+    },
+    {
+      "name": "Cha",
       "games": 1,
       "wins": 0,
       "losses": 1,
@@ -201,6 +210,15 @@
       "losses": 1,
       "winRate": 0,
       "pd": -4,
+      "buchholz": 2
+    },
+    {
+      "name": "JR",
+      "games": 2,
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0,
+      "pd": -6,
       "buchholz": 2
     },
     {
@@ -240,31 +258,13 @@
       "buchholz": 3
     },
     {
-      "name": "Pau",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -11,
-      "buchholz": 2
-    },
-    {
-      "name": "Justin",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -15,
-      "buchholz": 3
-    },
-    {
       "name": "Maymay",
-      "games": 1,
+      "games": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "winRate": 0,
-      "pd": -15,
-      "buchholz": 3
+      "pd": -18,
+      "buchholz": 2
     },
     {
       "name": "Alvin",
@@ -323,17 +323,6 @@
   ],
   "live": {
     "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Pau",
-          "Justin"
-        ],
-        "b": [
-          "Maymay",
-          "JR"
-        ]
-      },
       {
         "num": 2,
         "a": [
