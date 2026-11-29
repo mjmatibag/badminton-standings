@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795958420881,
+  "updated": 1795958436143,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -317,6 +317,17 @@
         ]
       },
       {
+        "num": 2,
+        "a": [
+          "MJ",
+          "Aira"
+        ],
+        "b": [
+          "Joco",
+          "Mimey"
+        ]
+      },
+      {
         "num": 3,
         "a": [
           "Pau",
@@ -329,16 +340,6 @@
       }
     ],
     "upcoming": [
-      {
-        "a": [
-          "MJ",
-          "Aira"
-        ],
-        "b": [
-          "Joco",
-          "Mimey"
-        ]
-      },
       {
         "a": [
           "Omar",
