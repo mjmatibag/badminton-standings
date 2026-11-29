@@ -1,9 +1,37 @@
 {
   "sample": false,
-  "ended": false,
-  "updated": 1795974395205,
+  "ended": true,
+  "updated": 1795975996733,
   "sessionDate": 1795956479494,
-  "champions": [],
+  "champions": [
+    {
+      "name": "Gelo",
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 40,
+      "buchholz": 8
+    },
+    {
+      "name": "Chris",
+      "games": 3,
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 32,
+      "buchholz": 8
+    },
+    {
+      "name": "Omar",
+      "games": 3,
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 31,
+      "buchholz": 2
+    }
+  ],
   "rows": [
     {
       "name": "Gelo",
