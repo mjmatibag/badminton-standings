@@ -170,7 +170,7 @@
     },
     {
       "id": "pde1lkh5o",
-      "name": "Arvin",
+      "name": "Archie",
       "gender": "male",
       "level": "beginner-low",
       "created": 1795957305199
@@ -291,7 +291,31 @@
         }
       }
     ],
-    "staged": [],
+    "staged": [
+      {
+        "id": "x7b3cu7x6",
+        "a": [
+          {
+            "id": "ppa4ynqiz",
+            "name": "MJ"
+          },
+          {
+            "id": "po5obpj25",
+            "name": "Aira"
+          }
+        ],
+        "b": [
+          {
+            "id": "paluzrqir",
+            "name": "Joco"
+          },
+          {
+            "id": "pb6tw5is9",
+            "name": "Mimey"
+          }
+        ]
+      }
+    ],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -305,13 +329,9 @@
       "pnfnr8iav",
       "pg6zfo6up",
       "pgun9b39v",
-      "po3pu1fwn",
-      "peibiexm1",
       "pk3ed8aq4",
       "phq12cr4p",
-      "piz9pk4ja",
       "p9d65y8fd",
-      "pnb4r0ltg",
       "pty6omgbn"
     ],
     "finance": {
@@ -326,5 +346,5 @@
     }
   },
   "archive": [],
-  "ts": 1795957813243
+  "ts": 1795958138621
 }
