@@ -1,21 +1,48 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795958177766,
+  "updated": 1795958420881,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
     {
-      "name": "Aira",
-      "games": 0,
-      "wins": 0,
+      "name": "Al",
+      "games": 1,
+      "wins": 1,
       "losses": 0,
-      "winRate": 0,
-      "pd": 0,
+      "winRate": 1,
+      "pd": 13,
       "buchholz": 0
     },
     {
-      "name": "Al",
+      "name": "Arvin",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 13,
+      "buchholz": 0
+    },
+    {
+      "name": "Jai",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -13,
+      "buchholz": 2
+    },
+    {
+      "name": "Mike",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -13,
+      "buchholz": 2
+    },
+    {
+      "name": "Aira",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -52,15 +79,6 @@
     },
     {
       "name": "Arian",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Arvin",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -115,15 +133,6 @@
     },
     {
       "name": "Honey",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Jai",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -222,15 +231,6 @@
       "buchholz": 0
     },
     {
-      "name": "Mike",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Mimey",
       "games": 0,
       "wins": 0,
@@ -314,17 +314,6 @@
         "b": [
           "Justin",
           "Maymay"
-        ]
-      },
-      {
-        "num": 2,
-        "a": [
-          "Arvin",
-          "Al"
-        ],
-        "b": [
-          "Mike",
-          "Jai"
         ]
       },
       {
