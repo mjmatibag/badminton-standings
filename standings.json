@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795962992323,
+  "updated": 1795963197968,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -48,6 +48,15 @@
       "losses": 0,
       "winRate": 1,
       "pd": 13,
+      "buchholz": 1
+    },
+    {
+      "name": "Mommy Ruby",
+      "games": 2,
+      "wins": 2,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 12,
       "buchholz": 0
     },
     {
@@ -78,15 +87,6 @@
       "buchholz": 0
     },
     {
-      "name": "Mommy Ruby",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 3,
-      "buchholz": 0
-    },
-    {
       "name": "Arian",
       "games": 2,
       "wins": 1,
@@ -94,6 +94,15 @@
       "winRate": 0.5,
       "pd": 8,
       "buchholz": 2
+    },
+    {
+      "name": "Albert",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": 5,
+      "buchholz": 1
     },
     {
       "name": "Honey",
@@ -141,7 +150,7 @@
       "buchholz": 3
     },
     {
-      "name": "Yeye",
+      "name": "Jonah",
       "games": 2,
       "wins": 1,
       "losses": 1,
@@ -150,13 +159,13 @@
       "buchholz": 2
     },
     {
-      "name": "Jonah",
+      "name": "Yeye",
       "games": 2,
       "wins": 1,
       "losses": 1,
       "winRate": 0.5,
       "pd": -6,
-      "buchholz": 1
+      "buchholz": 2
     },
     {
       "name": "Pau",
@@ -175,24 +184,6 @@
       "winRate": 0.5,
       "pd": -12,
       "buchholz": 1
-    },
-    {
-      "name": "Cha",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -3,
-      "buchholz": 2
-    },
-    {
-      "name": "Albert",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -4,
-      "buchholz": 3
     },
     {
       "name": "Joco",
@@ -231,6 +222,15 @@
       "buchholz": 3
     },
     {
+      "name": "China",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -9,
+      "buchholz": 3
+    },
+    {
       "name": "Jastine",
       "games": 1,
       "wins": 0,
@@ -246,6 +246,15 @@
       "losses": 1,
       "winRate": 0,
       "pd": -10,
+      "buchholz": 3
+    },
+    {
+      "name": "Cha",
+      "games": 2,
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0,
+      "pd": -12,
       "buchholz": 3
     },
     {
@@ -276,15 +285,6 @@
       "buchholz": 0
     },
     {
-      "name": "China",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Cisco",
       "games": 0,
       "wins": 0,
@@ -295,6 +295,15 @@
     },
     {
       "name": "Janine",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Manny",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -332,17 +341,6 @@
         "b": [
           "Arvin",
           "Joco"
-        ]
-      },
-      {
-        "num": 2,
-        "a": [
-          "China",
-          "Cha"
-        ],
-        "b": [
-          "Mommy Ruby",
-          "Albert"
         ]
       },
       {
