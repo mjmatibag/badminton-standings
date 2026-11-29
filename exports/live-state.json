@@ -387,7 +387,31 @@
         }
       }
     ],
-    "staged": [],
+    "staged": [
+      {
+        "id": "x64uq5eda",
+        "a": [
+          {
+            "id": "p4y5doxvm",
+            "name": "Arvin"
+          },
+          {
+            "id": "pjwtx39ny",
+            "name": "Mike"
+          }
+        ],
+        "b": [
+          {
+            "id": "pg6zfo6up",
+            "name": "Jastine"
+          },
+          {
+            "id": "pifqfbgwe",
+            "name": "Michael"
+          }
+        ]
+      }
+    ],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -398,10 +422,7 @@
       "pz6fvu9xe",
       "p7n0f4ec1",
       "pnfnr8iav",
-      "pg6zfo6up",
-      "pgun9b39v",
       "phq12cr4p",
-      "p9d65y8fd",
       "pty6omgbn"
     ],
     "finance": {
@@ -416,5 +437,5 @@
     }
   },
   "archive": [],
-  "ts": 1795959200152
+  "ts": 1795959751600
 }
