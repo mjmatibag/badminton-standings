@@ -1,10 +1,19 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795964016592,
+  "updated": 1795964114138,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
+    {
+      "name": "Al",
+      "games": 3,
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 22,
+      "buchholz": 5
+    },
     {
       "name": "Gelo",
       "games": 2,
@@ -22,15 +31,6 @@
       "winRate": 1,
       "pd": 19,
       "buchholz": 1
-    },
-    {
-      "name": "Al",
-      "games": 2,
-      "wins": 2,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 17,
-      "buchholz": 3
     },
     {
       "name": "Omar",
@@ -87,6 +87,15 @@
       "buchholz": 4
     },
     {
+      "name": "Aira",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6666666666666666,
+      "pd": 5,
+      "buchholz": 3
+    },
+    {
       "name": "Jai",
       "games": 3,
       "wins": 2,
@@ -105,15 +114,6 @@
       "buchholz": 4
     },
     {
-      "name": "Arian",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": 8,
-      "buchholz": 2
-    },
-    {
       "name": "Albert",
       "games": 2,
       "wins": 1,
@@ -129,15 +129,6 @@
       "losses": 1,
       "winRate": 0.5,
       "pd": 1,
-      "buchholz": 2
-    },
-    {
-      "name": "Aira",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": 0,
       "buchholz": 2
     },
     {
@@ -186,6 +177,15 @@
       "buchholz": 1
     },
     {
+      "name": "Arian",
+      "games": 3,
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333333333333333,
+      "pd": 3,
+      "buchholz": 6
+    },
+    {
       "name": "Honey",
       "games": 3,
       "wins": 1,
@@ -205,15 +205,6 @@
     },
     {
       "name": "Joco",
-      "games": 2,
-      "wins": 0,
-      "losses": 2,
-      "winRate": 0,
-      "pd": -8,
-      "buchholz": 4
-    },
-    {
-      "name": "Mimey",
       "games": 2,
       "wins": 0,
       "losses": 2,
@@ -247,6 +238,15 @@
       "winRate": 0,
       "pd": -12,
       "buchholz": 3
+    },
+    {
+      "name": "Mimey",
+      "games": 3,
+      "wins": 0,
+      "losses": 3,
+      "winRate": 0,
+      "pd": -13,
+      "buchholz": 9
     },
     {
       "name": "Archie",
@@ -352,17 +352,6 @@
         "b": [
           "Manny",
           "Yeye"
-        ]
-      },
-      {
-        "num": 4,
-        "a": [
-          "Mimey",
-          "Arian"
-        ],
-        "b": [
-          "Al",
-          "Aira"
         ]
       }
     ],
