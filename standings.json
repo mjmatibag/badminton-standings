@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795957296869,
+  "updated": 1795957380629,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -24,6 +24,15 @@
       "buchholz": 0
     },
     {
+      "name": "Albert",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
       "name": "Alvin",
       "games": 0,
       "wins": 0,
@@ -34,6 +43,15 @@
     },
     {
       "name": "Arian",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Arvin",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -278,6 +296,16 @@
         "b": [
           "Mike",
           "Jai"
+        ]
+      },
+      {
+        "a": [
+          "Biboy",
+          "Arian"
+        ],
+        "b": [
+          "Justin",
+          "Maymay"
         ]
       }
     ]
