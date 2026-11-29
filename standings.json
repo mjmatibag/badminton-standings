@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795966107165,
+  "updated": 1795966212513,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -341,6 +341,17 @@
         "b": [
           "Jai",
           "Chris"
+        ]
+      },
+      {
+        "num": 2,
+        "a": [
+          "Aira",
+          "JR"
+        ],
+        "b": [
+          "Biboy",
+          "Pau"
         ]
       }
     ],
