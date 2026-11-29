@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795964745667,
+  "updated": 1795964832199,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -356,16 +356,6 @@
       }
     ],
     "upcoming": [
-      {
-        "a": [
-          "Mommy Ruby",
-          "Bern"
-        ],
-        "b": [
-          "Jonah",
-          "Henry"
-        ]
-      },
       {
         "a": [
           "Michael",
