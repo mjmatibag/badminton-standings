@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795956492082,
+  "updated": 1795957296869,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -51,6 +51,15 @@
       "buchholz": 0
     },
     {
+      "name": "Biboy",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
       "name": "Cha",
       "games": 0,
       "wins": 0,
@@ -61,6 +70,24 @@
     },
     {
       "name": "Cisco",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Gelo",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Honey",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -124,6 +151,15 @@
     },
     {
       "name": "JR",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
+      "name": "Justin",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -233,6 +269,17 @@
   ],
   "live": {
     "courts": [],
-    "upcoming": []
+    "upcoming": [
+      {
+        "a": [
+          "Arvin",
+          "Al"
+        ],
+        "b": [
+          "Mike",
+          "Jai"
+        ]
+      }
+    ]
   }
 }
