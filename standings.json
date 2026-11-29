@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795966062617,
+  "updated": 1795966107165,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -331,7 +331,19 @@
     }
   ],
   "live": {
-    "courts": [],
+    "courts": [
+      {
+        "num": 1,
+        "a": [
+          "Joco",
+          "Kenneth"
+        ],
+        "b": [
+          "Jai",
+          "Chris"
+        ]
+      }
+    ],
     "upcoming": []
   }
 }
