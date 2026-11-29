@@ -1,0 +1,925 @@
+{
+  "recorded": "2026-11-30 02:35:34",
+  "session": {
+    "date": "2026-11-29",
+    "started": 1795956479494,
+    "ended": true,
+    "champions": [
+      {
+        "rank": 1,
+        "id": "p63ko0u37",
+        "name": "Gelo"
+      },
+      {
+        "rank": 2,
+        "id": "p484pxndu",
+        "name": "Chris"
+      },
+      {
+        "rank": 3,
+        "id": "pnb4r0ltg",
+        "name": "Omar"
+      }
+    ],
+    "rules": "doubles, first to 35, deuce win-by-2, cap 40",
+    "ranking": "win rate -> point diff -> Buchholz median -> wins"
+  },
+  "standings": [
+    {
+      "rank": 1,
+      "name": "Gelo",
+      "wins": 4,
+      "losses": 0,
+      "winRate": 1.0,
+      "pointDiff": 40,
+      "buchholz": 8,
+      "games": 4
+    },
+    {
+      "rank": 2,
+      "name": "Chris",
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1.0,
+      "pointDiff": 32,
+      "buchholz": 7,
+      "games": 3
+    },
+    {
+      "rank": 3,
+      "name": "Omar",
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1.0,
+      "pointDiff": 31,
+      "buchholz": 2,
+      "games": 3
+    },
+    {
+      "rank": 4,
+      "name": "Al",
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1.0,
+      "pointDiff": 22,
+      "buchholz": 6,
+      "games": 3
+    },
+    {
+      "rank": 5,
+      "name": "Albert",
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pointDiff": 32,
+      "buchholz": 5,
+      "games": 4
+    },
+    {
+      "rank": 6,
+      "name": "Biboy",
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pointDiff": 21,
+      "buchholz": 7,
+      "games": 4
+    },
+    {
+      "rank": 7,
+      "name": "Bern",
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pointDiff": 17,
+      "buchholz": 9,
+      "games": 4
+    },
+    {
+      "rank": 8,
+      "name": "Pau",
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pointDiff": 8,
+      "buchholz": 3,
+      "games": 4
+    },
+    {
+      "rank": 9,
+      "name": "Mike",
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pointDiff": 4,
+      "buchholz": 9,
+      "games": 4
+    },
+    {
+      "rank": 10,
+      "name": "Arvin",
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6667,
+      "pointDiff": 19,
+      "buchholz": 9,
+      "games": 3
+    },
+    {
+      "rank": 11,
+      "name": "Jonah",
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6667,
+      "pointDiff": 10,
+      "buchholz": 8,
+      "games": 3
+    },
+    {
+      "rank": 12,
+      "name": "Yeye",
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6667,
+      "pointDiff": -3,
+      "buchholz": 7,
+      "games": 3
+    },
+    {
+      "rank": 13,
+      "name": "Henry",
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6667,
+      "pointDiff": -4,
+      "buchholz": 7,
+      "games": 3
+    },
+    {
+      "rank": 14,
+      "name": "Jai",
+      "wins": 3,
+      "losses": 2,
+      "winRate": 0.6,
+      "pointDiff": -1,
+      "buchholz": 11,
+      "games": 5
+    },
+    {
+      "rank": 15,
+      "name": "Mommy Ruby",
+      "wins": 2,
+      "losses": 2,
+      "winRate": 0.5,
+      "pointDiff": 1,
+      "buchholz": 8,
+      "games": 4
+    },
+    {
+      "rank": 16,
+      "name": "Aira",
+      "wins": 2,
+      "losses": 2,
+      "winRate": 0.5,
+      "pointDiff": 0,
+      "buchholz": 11,
+      "games": 4
+    },
+    {
+      "rank": 17,
+      "name": "MJ",
+      "wins": 2,
+      "losses": 2,
+      "winRate": 0.5,
+      "pointDiff": -11,
+      "buchholz": 9,
+      "games": 4
+    },
+    {
+      "rank": 18,
+      "name": "Arian",
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333,
+      "pointDiff": 3,
+      "buchholz": 7,
+      "games": 3
+    },
+    {
+      "rank": 19,
+      "name": "Jessa",
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333,
+      "pointDiff": -2,
+      "buchholz": 6,
+      "games": 3
+    },
+    {
+      "rank": 20,
+      "name": "Kenneth",
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333,
+      "pointDiff": -14,
+      "buchholz": 8,
+      "games": 3
+    },
+    {
+      "rank": 21,
+      "name": "Michael",
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333,
+      "pointDiff": -15,
+      "buchholz": 8,
+      "games": 3
+    },
+    {
+      "rank": 22,
+      "name": "Joco",
+      "wins": 1,
+      "losses": 3,
+      "winRate": 0.25,
+      "pointDiff": -5,
+      "buchholz": 15,
+      "games": 4
+    },
+    {
+      "rank": 23,
+      "name": "Honey",
+      "wins": 1,
+      "losses": 3,
+      "winRate": 0.25,
+      "pointDiff": -17,
+      "buchholz": 16,
+      "games": 4
+    },
+    {
+      "rank": 24,
+      "name": "Justin",
+      "wins": 1,
+      "losses": 3,
+      "winRate": 0.25,
+      "pointDiff": -24,
+      "buchholz": 12,
+      "games": 4
+    },
+    {
+      "rank": 25,
+      "name": "Jastine",
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0.0,
+      "pointDiff": -10,
+      "buchholz": 5,
+      "games": 1
+    },
+    {
+      "rank": 26,
+      "name": "Mimey",
+      "wins": 0,
+      "losses": 3,
+      "winRate": 0.0,
+      "pointDiff": -13,
+      "buchholz": 10,
+      "games": 3
+    },
+    {
+      "rank": 27,
+      "name": "Archie",
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0.0,
+      "pointDiff": -13,
+      "buchholz": 6,
+      "games": 2
+    },
+    {
+      "rank": 28,
+      "name": "JR",
+      "wins": 0,
+      "losses": 4,
+      "winRate": 0.0,
+      "pointDiff": -22,
+      "buchholz": 16,
+      "games": 4
+    },
+    {
+      "rank": 29,
+      "name": "China",
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0.0,
+      "pointDiff": -27,
+      "buchholz": 6,
+      "games": 2
+    },
+    {
+      "rank": 30,
+      "name": "Maymay",
+      "wins": 0,
+      "losses": 3,
+      "winRate": 0.0,
+      "pointDiff": -29,
+      "buchholz": 10,
+      "games": 3
+    },
+    {
+      "rank": 31,
+      "name": "Cha",
+      "wins": 0,
+      "losses": 3,
+      "winRate": 0.0,
+      "pointDiff": -30,
+      "buchholz": 10,
+      "games": 3
+    }
+  ],
+  "matches": [
+    {
+      "ts": 1795958398365,
+      "court": 2,
+      "teamA": [
+        "Arvin",
+        "Al"
+      ],
+      "teamB": [
+        "Mike",
+        "Jai"
+      ],
+      "scoreA": 35,
+      "scoreB": 22,
+      "winner": "A"
+    },
+    {
+      "ts": 1795958498990,
+      "court": 1,
+      "teamA": [
+        "Biboy",
+        "Arian"
+      ],
+      "teamB": [
+        "Justin",
+        "Maymay"
+      ],
+      "scoreA": 35,
+      "scoreB": 20,
+      "winner": "A"
+    },
+    {
+      "ts": 1795959176316,
+      "court": 3,
+      "teamA": [
+        "Pau",
+        "Bern"
+      ],
+      "teamB": [
+        "Honey",
+        "Gelo"
+      ],
+      "scoreA": 24,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795959765909,
+      "court": 2,
+      "teamA": [
+        "MJ",
+        "Aira"
+      ],
+      "teamB": [
+        "Joco",
+        "Mimey"
+      ],
+      "scoreA": 35,
+      "scoreB": 31,
+      "winner": "A"
+    },
+    {
+      "ts": 1795959961125,
+      "court": 1,
+      "teamA": [
+        "Omar",
+        "Jonah"
+      ],
+      "teamB": [
+        "Albert",
+        "Archie"
+      ],
+      "scoreA": 35,
+      "scoreB": 31,
+      "winner": "A"
+    },
+    {
+      "ts": 1795960251484,
+      "court": 3,
+      "teamA": [
+        "Yeye",
+        "Mommy Ruby"
+      ],
+      "teamB": [
+        "Cha",
+        "JR"
+      ],
+      "scoreA": 35,
+      "scoreB": 32,
+      "winner": "A"
+    },
+    {
+      "ts": 1795960709357,
+      "court": 2,
+      "teamA": [
+        "Arvin",
+        "Mike"
+      ],
+      "teamB": [
+        "Jastine",
+        "Michael"
+      ],
+      "scoreA": 35,
+      "scoreB": 25,
+      "winner": "A"
+    },
+    {
+      "ts": 1795961166363,
+      "court": 1,
+      "teamA": [
+        "Jai",
+        "Kenneth"
+      ],
+      "teamB": [
+        "Arian",
+        "Jessa"
+      ],
+      "scoreA": 35,
+      "scoreB": 28,
+      "winner": "A"
+    },
+    {
+      "ts": 1795961260428,
+      "court": 3,
+      "teamA": [
+        "Henry",
+        "Bern"
+      ],
+      "teamB": [
+        "Honey",
+        "Jonah"
+      ],
+      "scoreA": 35,
+      "scoreB": 25,
+      "winner": "A"
+    },
+    {
+      "ts": 1795961789962,
+      "court": 2,
+      "teamA": [
+        "Biboy",
+        "Al"
+      ],
+      "teamB": [
+        "Aira",
+        "Mimey"
+      ],
+      "scoreA": 35,
+      "scoreB": 31,
+      "winner": "A"
+    },
+    {
+      "ts": 1795962141613,
+      "court": 1,
+      "teamA": [
+        "Pau",
+        "Justin"
+      ],
+      "teamB": [
+        "Maymay",
+        "JR"
+      ],
+      "scoreA": 35,
+      "scoreB": 32,
+      "winner": "A"
+    },
+    {
+      "ts": 1795962391179,
+      "court": 3,
+      "teamA": [
+        "Gelo",
+        "Omar"
+      ],
+      "teamB": [
+        "Yeye",
+        "Archie"
+      ],
+      "scoreA": 35,
+      "scoreB": 26,
+      "winner": "A"
+    },
+    {
+      "ts": 1795963187437,
+      "court": 2,
+      "teamA": [
+        "China",
+        "Cha"
+      ],
+      "teamB": [
+        "Mommy Ruby",
+        "Albert"
+      ],
+      "scoreA": 26,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795963305255,
+      "court": 1,
+      "teamA": [
+        "MJ",
+        "Mike"
+      ],
+      "teamB": [
+        "Arvin",
+        "Joco"
+      ],
+      "scoreA": 35,
+      "scoreB": 31,
+      "winner": "A"
+    },
+    {
+      "ts": 1795963402682,
+      "court": 3,
+      "teamA": [
+        "Michael",
+        "Kenneth"
+      ],
+      "teamB": [
+        "Jai",
+        "Jessa"
+      ],
+      "scoreA": 27,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795963919774,
+      "court": 1,
+      "teamA": [
+        "Honey",
+        "Henry"
+      ],
+      "teamB": [
+        "Bern",
+        "Jonah"
+      ],
+      "scoreA": 19,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795964054685,
+      "court": 4,
+      "teamA": [
+        "Mimey",
+        "Arian"
+      ],
+      "teamB": [
+        "Al",
+        "Aira"
+      ],
+      "scoreA": 30,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795964404414,
+      "court": 3,
+      "teamA": [
+        "Biboy",
+        "Justin"
+      ],
+      "teamB": [
+        "Chris",
+        "Yeye"
+      ],
+      "scoreA": 32,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795964900347,
+      "court": 1,
+      "teamA": [
+        "Cha",
+        "China"
+      ],
+      "teamB": [
+        "Albert",
+        "Omar"
+      ],
+      "scoreA": 17,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795965008133,
+      "court": 2,
+      "teamA": [
+        "JR",
+        "Maymay"
+      ],
+      "teamB": [
+        "Gelo",
+        "Pau"
+      ],
+      "scoreA": 24,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795966031661,
+      "court": 2,
+      "teamA": [
+        "Michael",
+        "Mike"
+      ],
+      "teamB": [
+        "MJ",
+        "Jessa"
+      ],
+      "scoreA": 35,
+      "scoreB": 32,
+      "winner": "A"
+    },
+    {
+      "ts": 1795966051327,
+      "court": 1,
+      "teamA": [
+        "Mommy Ruby",
+        "Honey"
+      ],
+      "teamB": [
+        "Bern",
+        "Henry"
+      ],
+      "scoreA": 34,
+      "scoreB": 36,
+      "winner": "B"
+    },
+    {
+      "ts": 1795966785781,
+      "court": 1,
+      "teamA": [
+        "Joco",
+        "Kenneth"
+      ],
+      "teamB": [
+        "Jai",
+        "Chris"
+      ],
+      "scoreA": 22,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795967090885,
+      "court": 2,
+      "teamA": [
+        "Aira",
+        "JR"
+      ],
+      "teamB": [
+        "Biboy",
+        "Pau"
+      ],
+      "scoreA": 30,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795967882603,
+      "court": 2,
+      "teamA": [
+        "Jai",
+        "MJ"
+      ],
+      "teamB": [
+        "Chris",
+        "Joco"
+      ],
+      "scoreA": 19,
+      "scoreB": 35,
+      "winner": "B"
+    },
+    {
+      "ts": 1795967928443,
+      "court": 1,
+      "teamA": [
+        "Justin",
+        "Mommy Ruby"
+      ],
+      "teamB": [
+        "Albert",
+        "Gelo"
+      ],
+      "scoreA": 26,
+      "scoreB": 35,
+      "winner": "B"
+    }
+  ],
+  "players": [
+    {
+      "id": "po5obpj25",
+      "name": "Aira",
+      "gender": "female",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "p3vjhgis2",
+      "name": "Al",
+      "gender": "female",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "ptizf9yp9",
+      "name": "Albert",
+      "gender": "male",
+      "level": "beginner-low"
+    },
+    {
+      "id": "pde1lkh5o",
+      "name": "Archie",
+      "gender": "male",
+      "level": "beginner-low"
+    },
+    {
+      "id": "pfk2zzyii",
+      "name": "Arian",
+      "gender": "female",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "p4y5doxvm",
+      "name": "Arvin",
+      "gender": "male",
+      "level": "advanced-high"
+    },
+    {
+      "id": "p9ug9zxdi",
+      "name": "Bern",
+      "gender": "male",
+      "level": "beginner-high"
+    },
+    {
+      "id": "p0kfmt8fd",
+      "name": "Biboy",
+      "gender": "male",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "p5ox5vb10",
+      "name": "Cha",
+      "gender": "female",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "pv1eu4ukn",
+      "name": "China",
+      "gender": "female",
+      "level": "beginner-low"
+    },
+    {
+      "id": "p484pxndu",
+      "name": "Chris",
+      "gender": "male",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "p63ko0u37",
+      "name": "Gelo",
+      "gender": "male",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "p42a64p6q",
+      "name": "Henry",
+      "gender": "male",
+      "level": "beginner-low"
+    },
+    {
+      "id": "pwgaeomx3",
+      "name": "Honey",
+      "gender": "female",
+      "level": "beginner-high"
+    },
+    {
+      "id": "pc6j8aejp",
+      "name": "Jai",
+      "gender": "female",
+      "level": "advanced-low"
+    },
+    {
+      "id": "pg6zfo6up",
+      "name": "Jastine",
+      "gender": "male",
+      "level": "advanced-high"
+    },
+    {
+      "id": "pgun9b39v",
+      "name": "Jessa",
+      "gender": "female",
+      "level": "advanced-low"
+    },
+    {
+      "id": "paluzrqir",
+      "name": "Joco",
+      "gender": "male",
+      "level": "advanced-high"
+    },
+    {
+      "id": "po3pu1fwn",
+      "name": "Jonah",
+      "gender": "female",
+      "level": "beginner-high"
+    },
+    {
+      "id": "peibiexm1",
+      "name": "JR",
+      "gender": "male",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "poeeww1xo",
+      "name": "Justin",
+      "gender": "male",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "pk3ed8aq4",
+      "name": "Kenneth",
+      "gender": "male",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "p1wat0hqg",
+      "name": "Maymay",
+      "gender": "female",
+      "level": "advanced-low"
+    },
+    {
+      "id": "pifqfbgwe",
+      "name": "Michael",
+      "gender": "male",
+      "level": "advanced-low"
+    },
+    {
+      "id": "pjwtx39ny",
+      "name": "Mike",
+      "gender": "male",
+      "level": "advanced-low"
+    },
+    {
+      "id": "pb6tw5is9",
+      "name": "Mimey",
+      "gender": "female",
+      "level": "intermediate-high"
+    },
+    {
+      "id": "ppa4ynqiz",
+      "name": "MJ",
+      "gender": "male",
+      "level": "advanced-high"
+    },
+    {
+      "id": "piz9pk4ja",
+      "name": "Mommy Ruby",
+      "gender": "female",
+      "level": "beginner-high"
+    },
+    {
+      "id": "p9d65y8fd",
+      "name": "Nana",
+      "gender": "female",
+      "level": "beginner-low"
+    },
+    {
+      "id": "pnb4r0ltg",
+      "name": "Omar",
+      "gender": "male",
+      "level": "beginner-high"
+    },
+    {
+      "id": "pvs9av12c",
+      "name": "Pau",
+      "gender": "female",
+      "level": "intermediate-low"
+    },
+    {
+      "id": "pnjk04dqh",
+      "name": "Yeye",
+      "gender": "male",
+      "level": "intermediate-high"
+    }
+  ]
+}
