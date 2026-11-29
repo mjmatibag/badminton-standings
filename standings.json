@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795958525125,
+  "updated": 1795958679518,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -231,6 +231,15 @@
       "buchholz": 0
     },
     {
+      "name": "Michael",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "pd": 0,
+      "buchholz": 0
+    },
+    {
       "name": "Mimey",
       "games": 0,
       "wins": 0,
@@ -339,6 +348,17 @@
         ]
       }
     ],
-    "upcoming": []
+    "upcoming": [
+      {
+        "a": [
+          "JR",
+          "Mommy Ruby"
+        ],
+        "b": [
+          "Yeye",
+          "Cha"
+        ]
+      }
+    ]
   }
 }
