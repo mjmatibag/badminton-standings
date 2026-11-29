@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795964920498,
+  "updated": 1795964934497,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -333,6 +333,17 @@
   "live": {
     "courts": [
       {
+        "num": 1,
+        "a": [
+          "Mommy Ruby",
+          "Honey"
+        ],
+        "b": [
+          "Bern",
+          "Henry"
+        ]
+      },
+      {
         "num": 2,
         "a": [
           "JR",
@@ -363,16 +374,6 @@
         "b": [
           "Arvin",
           "Kenneth"
-        ]
-      },
-      {
-        "a": [
-          "Mommy Ruby",
-          "Honey"
-        ],
-        "b": [
-          "Bern",
-          "Henry"
         ]
       }
     ]
