@@ -606,6 +606,29 @@
             "name": "Joco"
           }
         ]
+      },
+      {
+        "id": "xg7ax808q",
+        "a": [
+          {
+            "id": "pifqfbgwe",
+            "name": "Michael"
+          },
+          {
+            "id": "pk3ed8aq4",
+            "name": "Kenneth"
+          }
+        ],
+        "b": [
+          {
+            "id": "pc6j8aejp",
+            "name": "Jai"
+          },
+          {
+            "id": "pgun9b39v",
+            "name": "Jessa"
+          }
+        ]
       }
     ],
     "checkinEnabled": false,
@@ -613,7 +636,12 @@
     "checkins": {
       "poeeww1xo": 1795956510139
     },
-    "exclusions": [],
+    "exclusions": [
+      {
+        "pid": "pg6zfo6up",
+        "until": "session"
+      }
+    ],
     "checkouts": [
       "pz6fvu9xe",
       "p7n0f4ec1",
@@ -634,5 +662,5 @@
     }
   },
   "archive": [],
-  "ts": 1795961842605
+  "ts": 1795962029640
 }
