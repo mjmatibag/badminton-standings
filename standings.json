@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795959117532,
+  "updated": 1795959192688,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -40,6 +40,42 @@
       "winRate": 1,
       "pd": 13,
       "buchholz": 0
+    },
+    {
+      "name": "Gelo",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 11,
+      "buchholz": 0
+    },
+    {
+      "name": "Honey",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 11,
+      "buchholz": 0
+    },
+    {
+      "name": "Bern",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -11,
+      "buchholz": 2
+    },
+    {
+      "name": "Pau",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -11,
+      "buchholz": 2
     },
     {
       "name": "Jai",
@@ -114,15 +150,6 @@
       "buchholz": 0
     },
     {
-      "name": "Bern",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Cha",
       "games": 0,
       "wins": 0,
@@ -141,25 +168,7 @@
       "buchholz": 0
     },
     {
-      "name": "Gelo",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Henry",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Honey",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -294,15 +303,6 @@
       "buchholz": 0
     },
     {
-      "name": "Pau",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Rene",
       "games": 0,
       "wins": 0,
@@ -343,17 +343,6 @@
         "b": [
           "Joco",
           "Mimey"
-        ]
-      },
-      {
-        "num": 3,
-        "a": [
-          "Pau",
-          "Bern"
-        ],
-        "b": [
-          "Honey",
-          "Gelo"
         ]
       }
     ],
