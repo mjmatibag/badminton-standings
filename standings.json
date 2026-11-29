@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795961802373,
+  "updated": 1795961854614,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -335,6 +335,17 @@
         ]
       },
       {
+        "num": 2,
+        "a": [
+          "China",
+          "Cha"
+        ],
+        "b": [
+          "Mommy Ruby",
+          "Albert"
+        ]
+      },
+      {
         "num": 3,
         "a": [
           "Gelo",
@@ -347,16 +358,6 @@
       }
     ],
     "upcoming": [
-      {
-        "a": [
-          "China",
-          "Cha"
-        ],
-        "b": [
-          "Mommy Ruby",
-          "Albert"
-        ]
-      },
       {
         "a": [
           "MJ",
