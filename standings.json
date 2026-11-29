@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795963914649,
+  "updated": 1795963940758,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -51,15 +51,6 @@
       "buchholz": 0
     },
     {
-      "name": "Henry",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 10,
-      "buchholz": 2
-    },
-    {
       "name": "MJ",
       "games": 2,
       "wins": 2,
@@ -76,6 +67,24 @@
       "winRate": 0.6666666666666666,
       "pd": 19,
       "buchholz": 6
+    },
+    {
+      "name": "Bern",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6666666666666666,
+      "pd": 15,
+      "buchholz": 5
+    },
+    {
+      "name": "Jonah",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6666666666666666,
+      "pd": 10,
+      "buchholz": 4
     },
     {
       "name": "Jai",
@@ -111,15 +120,6 @@
       "losses": 1,
       "winRate": 0.5,
       "pd": 5,
-      "buchholz": 1
-    },
-    {
-      "name": "Honey",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": 1,
       "buchholz": 2
     },
     {
@@ -141,15 +141,6 @@
       "buchholz": 2
     },
     {
-      "name": "Bern",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": -1,
-      "buchholz": 2
-    },
-    {
       "name": "Kenneth",
       "games": 2,
       "wins": 1,
@@ -159,13 +150,13 @@
       "buchholz": 2
     },
     {
-      "name": "Jonah",
+      "name": "Henry",
       "games": 2,
       "wins": 1,
       "losses": 1,
       "winRate": 0.5,
       "pd": -6,
-      "buchholz": 2
+      "buchholz": 4
     },
     {
       "name": "Yeye",
@@ -193,6 +184,15 @@
       "winRate": 0.5,
       "pd": -12,
       "buchholz": 1
+    },
+    {
+      "name": "Honey",
+      "games": 3,
+      "wins": 1,
+      "losses": 2,
+      "winRate": 0.3333333333333333,
+      "pd": -15,
+      "buchholz": 7
     },
     {
       "name": "JR",
@@ -332,17 +332,6 @@
   ],
   "live": {
     "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Honey",
-          "Henry"
-        ],
-        "b": [
-          "Bern",
-          "Jonah"
-        ]
-      },
       {
         "num": 4,
         "a": [
