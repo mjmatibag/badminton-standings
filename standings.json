@@ -1,10 +1,19 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795960553879,
+  "updated": 1795960726371,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
+    {
+      "name": "Arvin",
+      "games": 2,
+      "wins": 2,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 23,
+      "buchholz": 0
+    },
     {
       "name": "Arian",
       "games": 1,
@@ -30,16 +39,7 @@
       "losses": 0,
       "winRate": 1,
       "pd": 13,
-      "buchholz": 0
-    },
-    {
-      "name": "Arvin",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 13,
-      "buchholz": 0
+      "buchholz": 1
     },
     {
       "name": "Gelo",
@@ -114,6 +114,15 @@
       "buchholz": 0
     },
     {
+      "name": "Mike",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -3,
+      "buchholz": 1
+    },
+    {
       "name": "Cha",
       "games": 1,
       "wins": 0,
@@ -168,6 +177,24 @@
       "buchholz": 2
     },
     {
+      "name": "Jastine",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -10,
+      "buchholz": 3
+    },
+    {
+      "name": "Michael",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -10,
+      "buchholz": 3
+    },
+    {
       "name": "Bern",
       "games": 1,
       "wins": 0,
@@ -192,16 +219,7 @@
       "losses": 1,
       "winRate": 0,
       "pd": -13,
-      "buchholz": 2
-    },
-    {
-      "name": "Mike",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -13,
-      "buchholz": 2
+      "buchholz": 3
     },
     {
       "name": "Justin",
@@ -258,15 +276,6 @@
       "buchholz": 0
     },
     {
-      "name": "Jastine",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Jessa",
       "games": 0,
       "wins": 0,
@@ -277,24 +286,6 @@
     },
     {
       "name": "Kenneth",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Michael",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Michael",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -332,17 +323,6 @@
         "b": [
           "Arian",
           "Jessa"
-        ]
-      },
-      {
-        "num": 2,
-        "a": [
-          "Arvin",
-          "Mike"
-        ],
-        "b": [
-          "Jastine",
-          "Michael"
         ]
       },
       {
