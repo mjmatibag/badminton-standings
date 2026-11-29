@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795960112641,
+  "updated": 1795960262513,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -94,6 +94,42 @@
       "winRate": 1,
       "pd": 4,
       "buchholz": 0
+    },
+    {
+      "name": "Mommy Ruby",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 3,
+      "buchholz": 0
+    },
+    {
+      "name": "Yeye",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 3,
+      "buchholz": 0
+    },
+    {
+      "name": "Cha",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -3,
+      "buchholz": 2
+    },
+    {
+      "name": "JR",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -3,
+      "buchholz": 2
     },
     {
       "name": "Albert",
@@ -195,15 +231,6 @@
       "buchholz": 0
     },
     {
-      "name": "Cha",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Cisco",
       "games": 0,
       "wins": 0,
@@ -249,15 +276,6 @@
       "buchholz": 0
     },
     {
-      "name": "JR",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Kenneth",
       "games": 0,
       "wins": 0,
@@ -285,15 +303,6 @@
       "buchholz": 0
     },
     {
-      "name": "Mommy Ruby",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Nana",
       "games": 0,
       "wins": 0,
@@ -304,15 +313,6 @@
     },
     {
       "name": "Rene",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Yeye",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -343,17 +343,6 @@
         "b": [
           "Jastine",
           "Michael"
-        ]
-      },
-      {
-        "num": 3,
-        "a": [
-          "Yeye",
-          "Mommy Ruby"
-        ],
-        "b": [
-          "Cha",
-          "JR"
         ]
       }
     ],
