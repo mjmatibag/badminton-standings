@@ -688,6 +688,33 @@
         "scoreA": 30,
         "scoreB": 35,
         "court": 4
+      },
+      {
+        "id": "x04mh10it",
+        "ts": 1795964404414,
+        "a": [
+          {
+            "id": "p0kfmt8fd",
+            "name": "Biboy"
+          },
+          {
+            "id": "poeeww1xo",
+            "name": "Justin"
+          }
+        ],
+        "b": [
+          {
+            "id": "p484pxndu",
+            "name": "Manny"
+          },
+          {
+            "id": "pnjk04dqh",
+            "name": "Yeye"
+          }
+        ],
+        "scoreA": 32,
+        "scoreB": 35,
+        "court": 3
       }
     ],
     "courts": [
@@ -748,40 +775,6 @@
           "scoreB": 0,
           "started": 1795964111363
         }
-      },
-      {
-        "id": "xfcxhdqx3",
-        "num": 3,
-        "match": {
-          "a": [
-            {
-              "id": "p0kfmt8fd",
-              "name": "Biboy"
-            },
-            {
-              "id": "poeeww1xo",
-              "name": "Justin"
-            }
-          ],
-          "b": [
-            {
-              "id": "p484pxndu",
-              "name": "Manny"
-            },
-            {
-              "id": "pnjk04dqh",
-              "name": "Yeye"
-            }
-          ],
-          "scoreA": 0,
-          "scoreB": 0,
-          "started": 1795963980212
-        }
-      },
-      {
-        "id": "x075bidn4",
-        "num": 4,
-        "match": null
       }
     ],
     "staged": [],
@@ -820,5 +813,5 @@
     }
   },
   "archive": [],
-  "ts": 1795964126369
+  "ts": 1795964427939
 }
