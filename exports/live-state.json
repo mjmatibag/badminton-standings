@@ -793,8 +793,8 @@
             "name": "Jessa"
           }
         ],
-        "scoreA": 32,
-        "scoreB": 35,
+        "scoreA": 35,
+        "scoreB": 32,
         "court": 2
       },
       {
@@ -877,66 +877,72 @@
         "scoreA": 30,
         "scoreB": 35,
         "court": 2
+      },
+      {
+        "id": "xf6i6q1ir",
+        "ts": 1795967882603,
+        "a": [
+          {
+            "id": "pc6j8aejp",
+            "name": "Jai"
+          },
+          {
+            "id": "ppa4ynqiz",
+            "name": "MJ"
+          }
+        ],
+        "b": [
+          {
+            "id": "p484pxndu",
+            "name": "Chris"
+          },
+          {
+            "id": "paluzrqir",
+            "name": "Joco"
+          }
+        ],
+        "scoreA": 19,
+        "scoreB": 35,
+        "court": 2
+      },
+      {
+        "id": "xutpy7d88",
+        "ts": 1795967928443,
+        "a": [
+          {
+            "id": "poeeww1xo",
+            "name": "Justin"
+          },
+          {
+            "id": "piz9pk4ja",
+            "name": "Mommy Ruby"
+          }
+        ],
+        "b": [
+          {
+            "id": "ptizf9yp9",
+            "name": "Albert"
+          },
+          {
+            "id": "p63ko0u37",
+            "name": "Gelo"
+          }
+        ],
+        "scoreA": 26,
+        "scoreB": 35,
+        "court": 1
       }
     ],
     "courts": [
       {
         "id": "xun31bf8r",
         "num": 1,
-        "match": {
-          "a": [
-            {
-              "id": "poeeww1xo",
-              "name": "Justin"
-            },
-            {
-              "id": "piz9pk4ja",
-              "name": "Mommy Ruby"
-            }
-          ],
-          "b": [
-            {
-              "id": "ptizf9yp9",
-              "name": "Albert"
-            },
-            {
-              "id": "p63ko0u37",
-              "name": "Gelo"
-            }
-          ],
-          "scoreA": 0,
-          "scoreB": 0,
-          "started": 1795966832090
-        }
+        "match": null
       },
       {
         "id": "xjzqn6lvh",
         "num": 2,
-        "match": {
-          "a": [
-            {
-              "id": "pc6j8aejp",
-              "name": "Jai"
-            },
-            {
-              "id": "ppa4ynqiz",
-              "name": "MJ"
-            }
-          ],
-          "b": [
-            {
-              "id": "p484pxndu",
-              "name": "Chris"
-            },
-            {
-              "id": "paluzrqir",
-              "name": "Joco"
-            }
-          ],
-          "scoreA": 0,
-          "scoreB": 0,
-          "started": 1795967123429
-        }
+        "match": null
       }
     ],
     "staged": [],
@@ -1014,9 +1020,27 @@
       "shuttlePrice": 0,
       "shuttleCount": 0,
       "perGame": 45,
-      "paid": {}
+      "paid": {
+        "p484pxndu": true,
+        "pnb4r0ltg": true,
+        "p3vjhgis2": true,
+        "ptizf9yp9": true,
+        "p9ug9zxdi": true,
+        "p4y5doxvm": true,
+        "po3pu1fwn": true,
+        "pgun9b39v": true,
+        "pnjk04dqh": true,
+        "p42a64p6q": true,
+        "po5obpj25": true,
+        "pjwtx39ny": true,
+        "pvs9av12c": true,
+        "paluzrqir": true,
+        "pg6zfo6up": true,
+        "pb6tw5is9": true,
+        "p63ko0u37": true
+      }
     }
   },
   "archive": [],
-  "ts": 1795967138437
+  "ts": 1795973306628
 }
