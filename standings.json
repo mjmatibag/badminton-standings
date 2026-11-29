@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795965905647,
+  "updated": 1795966044070,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -43,12 +43,12 @@
     },
     {
       "name": "MJ",
-      "games": 2,
-      "wins": 2,
+      "games": 3,
+      "wins": 3,
       "losses": 0,
       "winRate": 1,
-      "pd": 8,
-      "buchholz": 0
+      "pd": 11,
+      "buchholz": 2
     },
     {
       "name": "Chris",
@@ -114,6 +114,15 @@
       "buchholz": 3
     },
     {
+      "name": "Jessa",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6666666666666666,
+      "pd": 4,
+      "buchholz": 4
+    },
+    {
       "name": "Pau",
       "games": 3,
       "wins": 2,
@@ -129,16 +138,7 @@
       "losses": 1,
       "winRate": 0.6666666666666666,
       "pd": 2,
-      "buchholz": 5
-    },
-    {
-      "name": "Mike",
-      "games": 3,
-      "wins": 2,
-      "losses": 1,
-      "winRate": 0.6666666666666666,
-      "pd": 1,
-      "buchholz": 4
+      "buchholz": 6
     },
     {
       "name": "Yeye",
@@ -150,22 +150,22 @@
       "buchholz": 6
     },
     {
-      "name": "Jessa",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": 1,
-      "buchholz": 2
-    },
-    {
       "name": "Kenneth",
       "games": 2,
       "wins": 1,
       "losses": 1,
       "winRate": 0.5,
       "pd": -1,
-      "buchholz": 2
+      "buchholz": 4
+    },
+    {
+      "name": "Mike",
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "winRate": 0.5,
+      "pd": -2,
+      "buchholz": 9
     },
     {
       "name": "Henry",
@@ -210,7 +210,7 @@
       "losses": 2,
       "winRate": 0,
       "pd": -8,
-      "buchholz": 4
+      "buchholz": 5
     },
     {
       "name": "Jastine",
@@ -228,7 +228,7 @@
       "losses": 3,
       "winRate": 0,
       "pd": -13,
-      "buchholz": 9
+      "buchholz": 10
     },
     {
       "name": "Archie",
@@ -250,12 +250,12 @@
     },
     {
       "name": "Michael",
-      "games": 2,
+      "games": 3,
       "wins": 0,
-      "losses": 2,
+      "losses": 3,
       "winRate": 0,
-      "pd": -18,
-      "buchholz": 4
+      "pd": -21,
+      "buchholz": 8
     },
     {
       "name": "China",
@@ -341,17 +341,6 @@
         "b": [
           "Bern",
           "Henry"
-        ]
-      },
-      {
-        "num": 2,
-        "a": [
-          "Michael",
-          "Mike"
-        ],
-        "b": [
-          "MJ",
-          "Jessa"
         ]
       }
     ],
