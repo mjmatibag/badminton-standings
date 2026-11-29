@@ -219,7 +219,7 @@
     },
     {
       "id": "p484pxndu",
-      "name": "Manny",
+      "name": "Chris",
       "gender": "male",
       "level": "intermediate-high",
       "created": 1795963156270
@@ -705,7 +705,7 @@
         "b": [
           {
             "id": "p484pxndu",
-            "name": "Manny"
+            "name": "Chris"
           },
           {
             "id": "pnjk04dqh",
@@ -831,54 +831,7 @@
         }
       }
     ],
-    "staged": [
-      {
-        "id": "x0juhiky7",
-        "a": [
-          {
-            "id": "paluzrqir",
-            "name": "Joco"
-          },
-          {
-            "id": "p484pxndu",
-            "name": "Manny"
-          }
-        ],
-        "b": [
-          {
-            "id": "p4y5doxvm",
-            "name": "Arvin"
-          },
-          {
-            "id": "pk3ed8aq4",
-            "name": "Kenneth"
-          }
-        ]
-      },
-      {
-        "id": "x8habvp8p",
-        "a": [
-          {
-            "id": "poeeww1xo",
-            "name": "Justin"
-          },
-          {
-            "id": "po5obpj25",
-            "name": "Aira"
-          }
-        ],
-        "b": [
-          {
-            "id": "p3vjhgis2",
-            "name": "Al"
-          },
-          {
-            "id": "pnjk04dqh",
-            "name": "Yeye"
-          }
-        ]
-      }
-    ],
+    "staged": [],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -920,7 +873,10 @@
       "pnfnr8iav",
       "phq12cr4p",
       "pty6omgbn",
-      "p9d65y8fd"
+      "p9d65y8fd",
+      "p4y5doxvm",
+      "p3vjhgis2",
+      "pnjk04dqh"
     ],
     "finance": {
       "split": "pergame",
@@ -934,5 +890,5 @@
     }
   },
   "archive": [],
-  "ts": 1795965152729
+  "ts": 1795965884757
 }
