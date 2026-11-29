@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795959766316,
+  "updated": 1795959777702,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -60,6 +60,42 @@
       "buchholz": 0
     },
     {
+      "name": "Aira",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 4,
+      "buchholz": 0
+    },
+    {
+      "name": "MJ",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 4,
+      "buchholz": 0
+    },
+    {
+      "name": "Joco",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -4,
+      "buchholz": 2
+    },
+    {
+      "name": "Mimey",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -4,
+      "buchholz": 2
+    },
+    {
       "name": "Bern",
       "games": 1,
       "wins": 0,
@@ -112,15 +148,6 @@
       "winRate": 0,
       "pd": -15,
       "buchholz": 2
-    },
-    {
-      "name": "Aira",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
     },
     {
       "name": "Albert",
@@ -204,15 +231,6 @@
       "buchholz": 0
     },
     {
-      "name": "Joco",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Jonah",
       "games": 0,
       "wins": 0,
@@ -250,24 +268,6 @@
     },
     {
       "name": "Michael",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Mimey",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "MJ",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -332,17 +332,6 @@
         "b": [
           "Albert",
           "Archie"
-        ]
-      },
-      {
-        "num": 2,
-        "a": [
-          "MJ",
-          "Aira"
-        ],
-        "b": [
-          "Joco",
-          "Mimey"
         ]
       },
       {
