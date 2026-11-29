@@ -912,34 +912,34 @@
       {
         "id": "xjzqn6lvh",
         "num": 2,
-        "match": null
+        "match": {
+          "a": [
+            {
+              "id": "pc6j8aejp",
+              "name": "Jai"
+            },
+            {
+              "id": "ppa4ynqiz",
+              "name": "MJ"
+            }
+          ],
+          "b": [
+            {
+              "id": "p484pxndu",
+              "name": "Chris"
+            },
+            {
+              "id": "paluzrqir",
+              "name": "Joco"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795967123429
+        }
       }
     ],
-    "staged": [
-      {
-        "id": "xe0zv7ak1",
-        "a": [
-          {
-            "id": "pc6j8aejp",
-            "name": "Jai"
-          },
-          {
-            "id": "ppa4ynqiz",
-            "name": "MJ"
-          }
-        ],
-        "b": [
-          {
-            "id": "p484pxndu",
-            "name": "Chris"
-          },
-          {
-            "id": "paluzrqir",
-            "name": "Joco"
-          }
-        ]
-      }
-    ],
+    "staged": [],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -1018,5 +1018,5 @@
     }
   },
   "archive": [],
-  "ts": 1795967122607
+  "ts": 1795967138437
 }
