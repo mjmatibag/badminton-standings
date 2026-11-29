@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795962218013,
+  "updated": 1795962409846,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -13,6 +13,15 @@
       "winRate": 1,
       "pd": 23,
       "buchholz": 1
+    },
+    {
+      "name": "Gelo",
+      "games": 2,
+      "wins": 2,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 20,
+      "buchholz": 2
     },
     {
       "name": "Biboy",
@@ -33,13 +42,13 @@
       "buchholz": 2
     },
     {
-      "name": "Gelo",
-      "games": 1,
-      "wins": 1,
+      "name": "Omar",
+      "games": 2,
+      "wins": 2,
       "losses": 0,
       "winRate": 1,
-      "pd": 11,
-      "buchholz": 2
+      "pd": 13,
+      "buchholz": 0
     },
     {
       "name": "Henry",
@@ -69,25 +78,7 @@
       "buchholz": 0
     },
     {
-      "name": "Omar",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 4,
-      "buchholz": 0
-    },
-    {
       "name": "Mommy Ruby",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 3,
-      "buchholz": 0
-    },
-    {
-      "name": "Yeye",
       "games": 1,
       "wins": 1,
       "losses": 0,
@@ -150,6 +141,15 @@
       "buchholz": 3
     },
     {
+      "name": "Yeye",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -6,
+      "buchholz": 2
+    },
+    {
       "name": "Jonah",
       "games": 2,
       "wins": 1,
@@ -192,16 +192,7 @@
       "losses": 1,
       "winRate": 0,
       "pd": -4,
-      "buchholz": 2
-    },
-    {
-      "name": "Archie",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -4,
-      "buchholz": 2
+      "buchholz": 3
     },
     {
       "name": "Joco",
@@ -256,6 +247,15 @@
       "winRate": 0,
       "pd": -10,
       "buchholz": 3
+    },
+    {
+      "name": "Archie",
+      "games": 2,
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0,
+      "pd": -13,
+      "buchholz": 4
     },
     {
       "name": "Maymay",
@@ -343,17 +343,6 @@
         "b": [
           "Mommy Ruby",
           "Albert"
-        ]
-      },
-      {
-        "num": 3,
-        "a": [
-          "Gelo",
-          "Omar"
-        ],
-        "b": [
-          "Yeye",
-          "Archie"
         ]
       }
     ],
