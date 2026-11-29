@@ -1,10 +1,19 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795967896199,
+  "updated": 1795967940879,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
+    {
+      "name": "Gelo",
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 40,
+      "buchholz": 8
+    },
     {
       "name": "Chris",
       "games": 3,
@@ -13,15 +22,6 @@
       "winRate": 1,
       "pd": 32,
       "buchholz": 8
-    },
-    {
-      "name": "Gelo",
-      "games": 3,
-      "wins": 3,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 31,
-      "buchholz": 5
     },
     {
       "name": "Omar",
@@ -39,6 +39,15 @@
       "losses": 0,
       "winRate": 1,
       "pd": 22,
+      "buchholz": 5
+    },
+    {
+      "name": "Albert",
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "winRate": 0.75,
+      "pd": 32,
       "buchholz": 5
     },
     {
@@ -78,15 +87,6 @@
       "buchholz": 7
     },
     {
-      "name": "Albert",
-      "games": 3,
-      "wins": 2,
-      "losses": 1,
-      "winRate": 0.6666666666666666,
-      "pd": 23,
-      "buchholz": 2
-    },
-    {
       "name": "Arvin",
       "games": 3,
       "wins": 2,
@@ -102,16 +102,7 @@
       "losses": 1,
       "winRate": 0.6666666666666666,
       "pd": 10,
-      "buchholz": 7
-    },
-    {
-      "name": "Mommy Ruby",
-      "games": 3,
-      "wins": 2,
-      "losses": 1,
-      "winRate": 0.6666666666666666,
-      "pd": 10,
-      "buchholz": 2
+      "buchholz": 8
     },
     {
       "name": "Jessa",
@@ -150,6 +141,15 @@
       "buchholz": 12
     },
     {
+      "name": "Mommy Ruby",
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "winRate": 0.5,
+      "pd": 1,
+      "buchholz": 8
+    },
+    {
       "name": "Aira",
       "games": 4,
       "wins": 2,
@@ -186,15 +186,6 @@
       "buchholz": 10
     },
     {
-      "name": "Justin",
-      "games": 3,
-      "wins": 1,
-      "losses": 2,
-      "winRate": 0.3333333333333333,
-      "pd": -15,
-      "buchholz": 6
-    },
-    {
       "name": "Joco",
       "games": 4,
       "wins": 1,
@@ -211,6 +202,15 @@
       "winRate": 0.25,
       "pd": -17,
       "buchholz": 16
+    },
+    {
+      "name": "Justin",
+      "games": 4,
+      "wins": 1,
+      "losses": 3,
+      "winRate": 0.25,
+      "pd": -24,
+      "buchholz": 12
     },
     {
       "name": "Jastine",
@@ -264,7 +264,7 @@
       "losses": 2,
       "winRate": 0,
       "pd": -27,
-      "buchholz": 4
+      "buchholz": 6
     },
     {
       "name": "Maymay",
@@ -282,7 +282,7 @@
       "losses": 3,
       "winRate": 0,
       "pd": -30,
-      "buchholz": 8
+      "buchholz": 10
     },
     {
       "name": "Alvin",
@@ -331,19 +331,7 @@
     }
   ],
   "live": {
-    "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Justin",
-          "Mommy Ruby"
-        ],
-        "b": [
-          "Albert",
-          "Gelo"
-        ]
-      }
-    ],
+    "courts": [],
     "upcoming": []
   }
 }
