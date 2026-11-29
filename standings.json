@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795959846669,
+  "updated": 1795959975382,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -69,6 +69,15 @@
       "buchholz": 0
     },
     {
+      "name": "Jonah",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 4,
+      "buchholz": 0
+    },
+    {
       "name": "MJ",
       "games": 1,
       "wins": 1,
@@ -76,6 +85,33 @@
       "winRate": 1,
       "pd": 4,
       "buchholz": 0
+    },
+    {
+      "name": "Omar",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 4,
+      "buchholz": 0
+    },
+    {
+      "name": "Albert",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -4,
+      "buchholz": 2
+    },
+    {
+      "name": "Archie",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -4,
+      "buchholz": 2
     },
     {
       "name": "Joco",
@@ -150,25 +186,7 @@
       "buchholz": 2
     },
     {
-      "name": "Albert",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Alvin",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Archie",
       "games": 0,
       "wins": 0,
       "losses": 0,
@@ -231,15 +249,6 @@
       "buchholz": 0
     },
     {
-      "name": "Jonah",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "JR",
       "games": 0,
       "wins": 0,
@@ -294,15 +303,6 @@
       "buchholz": 0
     },
     {
-      "name": "Omar",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Rene",
       "games": 0,
       "wins": 0,
@@ -323,17 +323,6 @@
   ],
   "live": {
     "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Omar",
-          "Jonah"
-        ],
-        "b": [
-          "Albert",
-          "Archie"
-        ]
-      },
       {
         "num": 2,
         "a": [
