@@ -95,7 +95,7 @@
       "id": "p1wat0hqg",
       "name": "Maymay",
       "gender": "female",
-      "level": "intermediate-low",
+      "level": "advanced-low",
       "created": 1795712298467
     },
     {
@@ -729,6 +729,29 @@
             "name": "Yeye"
           }
         ]
+      },
+      {
+        "id": "x8bhp625g",
+        "a": [
+          {
+            "id": "p5ox5vb10",
+            "name": "Cha"
+          },
+          {
+            "id": "pv1eu4ukn",
+            "name": "China"
+          }
+        ],
+        "b": [
+          {
+            "id": "ptizf9yp9",
+            "name": "Albert"
+          },
+          {
+            "id": "pnb4r0ltg",
+            "name": "Omar"
+          }
+        ]
       }
     ],
     "checkinEnabled": false,
@@ -751,16 +774,16 @@
       "p9d65y8fd"
     ],
     "finance": {
-      "split": "equal",
+      "split": "pergame",
       "rate": 0,
       "hours": 0,
       "courts": 0,
       "shuttlePrice": 0,
       "shuttleCount": 0,
-      "perGame": 0,
+      "perGame": 45,
       "paid": {}
     }
   },
   "archive": [],
-  "ts": 1795963743562
+  "ts": 1795963901153
 }
