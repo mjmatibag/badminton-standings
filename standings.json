@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795961154535,
+  "updated": 1795961180340,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -12,16 +12,7 @@
       "losses": 0,
       "winRate": 1,
       "pd": 23,
-      "buchholz": 0
-    },
-    {
-      "name": "Arian",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 15,
-      "buchholz": 0
+      "buchholz": 1
     },
     {
       "name": "Biboy",
@@ -39,7 +30,7 @@
       "losses": 0,
       "winRate": 1,
       "pd": 13,
-      "buchholz": 1
+      "buchholz": 2
     },
     {
       "name": "Gelo",
@@ -58,6 +49,15 @@
       "winRate": 1,
       "pd": 11,
       "buchholz": 0
+    },
+    {
+      "name": "Kenneth",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 7,
+      "buchholz": 1
     },
     {
       "name": "Aira",
@@ -114,6 +114,15 @@
       "buchholz": 0
     },
     {
+      "name": "Arian",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": 8,
+      "buchholz": 1
+    },
+    {
       "name": "Mike",
       "games": 2,
       "wins": 1,
@@ -121,6 +130,15 @@
       "winRate": 0.5,
       "pd": -3,
       "buchholz": 1
+    },
+    {
+      "name": "Jai",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -6,
+      "buchholz": 2
     },
     {
       "name": "Cha",
@@ -177,6 +195,15 @@
       "buchholz": 2
     },
     {
+      "name": "Jessa",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "pd": -7,
+      "buchholz": 2
+    },
+    {
       "name": "Jastine",
       "games": 1,
       "wins": 0,
@@ -211,15 +238,6 @@
       "winRate": 0,
       "pd": -11,
       "buchholz": 2
-    },
-    {
-      "name": "Jai",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -13,
-      "buchholz": 3
     },
     {
       "name": "Justin",
@@ -285,24 +303,6 @@
       "buchholz": 0
     },
     {
-      "name": "Jessa",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
-      "name": "Kenneth",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Nana",
       "games": 0,
       "wins": 0,
@@ -323,17 +323,6 @@
   ],
   "live": {
     "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Jai",
-          "Kenneth"
-        ],
-        "b": [
-          "Arian",
-          "Jessa"
-        ]
-      },
       {
         "num": 2,
         "a": [
