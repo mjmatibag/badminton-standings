@@ -529,33 +529,34 @@
       {
         "id": "xfcxhdqx3",
         "num": 3,
-        "match": null
+        "match": {
+          "a": [
+            {
+              "id": "p63ko0u37",
+              "name": "Gelo"
+            },
+            {
+              "id": "pnb4r0ltg",
+              "name": "Omar"
+            }
+          ],
+          "b": [
+            {
+              "id": "pnjk04dqh",
+              "name": "Yeye"
+            },
+            {
+              "id": "pde1lkh5o",
+              "name": "Archie"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795961346622
+        }
       }
     ],
     "staged": [
-      {
-        "id": "x0vf3i8kh",
-        "a": [
-          {
-            "id": "p63ko0u37",
-            "name": "Gelo"
-          },
-          {
-            "id": "pnb4r0ltg",
-            "name": "Omar"
-          }
-        ],
-        "b": [
-          {
-            "id": "pnjk04dqh",
-            "name": "Yeye"
-          },
-          {
-            "id": "pde1lkh5o",
-            "name": "Archie"
-          }
-        ]
-      },
       {
         "id": "xbt6hh01f",
         "a": [
@@ -606,5 +607,5 @@
     }
   },
   "archive": [],
-  "ts": 1795961263757
+  "ts": 1795961361629
 }
