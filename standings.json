@@ -1,10 +1,19 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795964908965,
+  "updated": 1795964920498,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
+    {
+      "name": "Omar",
+      "games": 3,
+      "wins": 3,
+      "losses": 0,
+      "winRate": 1,
+      "pd": 31,
+      "buchholz": 2
+    },
     {
       "name": "Al",
       "games": 3,
@@ -22,15 +31,6 @@
       "winRate": 1,
       "pd": 20,
       "buchholz": 3
-    },
-    {
-      "name": "Omar",
-      "games": 2,
-      "wins": 2,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 13,
-      "buchholz": 1
     },
     {
       "name": "Mommy Ruby",
@@ -58,6 +58,15 @@
       "winRate": 1,
       "pd": 3,
       "buchholz": 3
+    },
+    {
+      "name": "Albert",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "winRate": 0.6666666666666666,
+      "pd": 23,
+      "buchholz": 2
     },
     {
       "name": "Arvin",
@@ -93,7 +102,7 @@
       "losses": 1,
       "winRate": 0.6666666666666666,
       "pd": 10,
-      "buchholz": 4
+      "buchholz": 5
     },
     {
       "name": "Aira",
@@ -130,15 +139,6 @@
       "winRate": 0.6666666666666666,
       "pd": -3,
       "buchholz": 5
-    },
-    {
-      "name": "Albert",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRate": 0.5,
-      "pd": 5,
-      "buchholz": 2
     },
     {
       "name": "Jessa",
@@ -222,30 +222,12 @@
       "buchholz": 4
     },
     {
-      "name": "China",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -9,
-      "buchholz": 3
-    },
-    {
       "name": "Jastine",
       "games": 1,
       "wins": 0,
       "losses": 1,
       "winRate": 0,
       "pd": -10,
-      "buchholz": 4
-    },
-    {
-      "name": "Cha",
-      "games": 2,
-      "wins": 0,
-      "losses": 2,
-      "winRate": 0,
-      "pd": -12,
       "buchholz": 4
     },
     {
@@ -264,7 +246,7 @@
       "losses": 2,
       "winRate": 0,
       "pd": -13,
-      "buchholz": 4
+      "buchholz": 5
     },
     {
       "name": "Michael",
@@ -283,6 +265,24 @@
       "winRate": 0,
       "pd": -18,
       "buchholz": 2
+    },
+    {
+      "name": "China",
+      "games": 2,
+      "wins": 0,
+      "losses": 2,
+      "winRate": 0,
+      "pd": -27,
+      "buchholz": 4
+    },
+    {
+      "name": "Cha",
+      "games": 3,
+      "wins": 0,
+      "losses": 3,
+      "winRate": 0,
+      "pd": -30,
+      "buchholz": 8
     },
     {
       "name": "Alvin",
@@ -332,17 +332,6 @@
   ],
   "live": {
     "courts": [
-      {
-        "num": 1,
-        "a": [
-          "Cha",
-          "China"
-        ],
-        "b": [
-          "Albert",
-          "Omar"
-        ]
-      },
       {
         "num": 2,
         "a": [
