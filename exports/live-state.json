@@ -729,29 +729,6 @@
             "name": "Yeye"
           }
         ]
-      },
-      {
-        "id": "xnzypq55e",
-        "a": [
-          {
-            "id": "pvs9av12c",
-            "name": "Pau"
-          },
-          {
-            "id": "p5ox5vb10",
-            "name": "Cha"
-          }
-        ],
-        "b": [
-          {
-            "id": "pnb4r0ltg",
-            "name": "Omar"
-          },
-          {
-            "id": "p1wat0hqg",
-            "name": "Maymay"
-          }
-        ]
       }
     ],
     "checkinEnabled": false,
@@ -785,5 +762,5 @@
     }
   },
   "archive": [],
-  "ts": 1795963646269
+  "ts": 1795963688311
 }
