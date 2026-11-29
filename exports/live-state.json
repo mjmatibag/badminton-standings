@@ -181,6 +181,20 @@
       "gender": "male",
       "level": "beginner-low",
       "created": 1795957311366
+    },
+    {
+      "id": "p9ug9zxdi",
+      "name": "Bern",
+      "gender": "male",
+      "level": "beginner-high",
+      "created": 1795957700239
+    },
+    {
+      "id": "pb6tw5is9",
+      "name": "Mimey",
+      "gender": "female",
+      "level": "intermediate-high",
+      "created": 1795957730481
     }
   ],
   "session": {
@@ -188,55 +202,96 @@
     "ended": false,
     "champions": [],
     "matches": [],
-    "courts": [],
-    "staged": [
+    "courts": [
       {
-        "id": "x34ier7ay",
-        "a": [
-          {
-            "id": "p4y5doxvm",
-            "name": "Arvin"
-          },
-          {
-            "id": "p3vjhgis2",
-            "name": "Al"
-          }
-        ],
-        "b": [
-          {
-            "id": "pjwtx39ny",
-            "name": "Mike"
-          },
-          {
-            "id": "pc6j8aejp",
-            "name": "Jai"
-          }
-        ]
+        "id": "xun31bf8r",
+        "num": 1,
+        "match": {
+          "a": [
+            {
+              "id": "p0kfmt8fd",
+              "name": "Biboy"
+            },
+            {
+              "id": "pfk2zzyii",
+              "name": "Arian"
+            }
+          ],
+          "b": [
+            {
+              "id": "poeeww1xo",
+              "name": "Justin"
+            },
+            {
+              "id": "p1wat0hqg",
+              "name": "Maymay"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795957518092
+        }
       },
       {
-        "id": "x7067qjkc",
-        "a": [
-          {
-            "id": "p0kfmt8fd",
-            "name": "Biboy"
-          },
-          {
-            "id": "pfk2zzyii",
-            "name": "Arian"
-          }
-        ],
-        "b": [
-          {
-            "id": "poeeww1xo",
-            "name": "Justin"
-          },
-          {
-            "id": "p1wat0hqg",
-            "name": "Maymay"
-          }
-        ]
+        "id": "xjzqn6lvh",
+        "num": 2,
+        "match": {
+          "a": [
+            {
+              "id": "p4y5doxvm",
+              "name": "Arvin"
+            },
+            {
+              "id": "p3vjhgis2",
+              "name": "Al"
+            }
+          ],
+          "b": [
+            {
+              "id": "pjwtx39ny",
+              "name": "Mike"
+            },
+            {
+              "id": "pc6j8aejp",
+              "name": "Jai"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795957521212
+        }
+      },
+      {
+        "id": "xfcxhdqx3",
+        "num": 3,
+        "match": {
+          "a": [
+            {
+              "id": "pvs9av12c",
+              "name": "Pau"
+            },
+            {
+              "id": "p9ug9zxdi",
+              "name": "Bern"
+            }
+          ],
+          "b": [
+            {
+              "id": "pwgaeomx3",
+              "name": "Honey"
+            },
+            {
+              "id": "p63ko0u37",
+              "name": "Gelo"
+            }
+          ],
+          "scoreA": 0,
+          "scoreB": 0,
+          "started": 1795957798238
+        }
       }
     ],
+    "staged": [],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -271,5 +326,5 @@
     }
   },
   "archive": [],
-  "ts": 1795957368050
+  "ts": 1795957813243
 }
