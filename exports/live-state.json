@@ -468,7 +468,31 @@
         }
       }
     ],
-    "staged": [],
+    "staged": [
+      {
+        "id": "x06qbk3w4",
+        "a": [
+          {
+            "id": "p0kfmt8fd",
+            "name": "Biboy"
+          },
+          {
+            "id": "p3vjhgis2",
+            "name": "Al"
+          }
+        ],
+        "b": [
+          {
+            "id": "po5obpj25",
+            "name": "Aira"
+          },
+          {
+            "id": "pb6tw5is9",
+            "name": "Mimey"
+          }
+        ]
+      }
+    ],
     "checkinEnabled": false,
     "startTime": "",
     "checkins": {
@@ -495,5 +519,5 @@
     }
   },
   "archive": [],
-  "ts": 1795960274905
+  "ts": 1795960378901
 }
