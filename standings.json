@@ -1,7 +1,7 @@
 {
   "sample": false,
   "ended": false,
-  "updated": 1795961180340,
+  "updated": 1795961287631,
   "sessionDate": 1795956479494,
   "champions": [],
   "rows": [
@@ -39,16 +39,16 @@
       "losses": 0,
       "winRate": 1,
       "pd": 11,
-      "buchholz": 0
+      "buchholz": 1
     },
     {
-      "name": "Honey",
+      "name": "Henry",
       "games": 1,
       "wins": 1,
       "losses": 0,
       "winRate": 1,
-      "pd": 11,
-      "buchholz": 0
+      "pd": 10,
+      "buchholz": 2
     },
     {
       "name": "Kenneth",
@@ -61,15 +61,6 @@
     },
     {
       "name": "Aira",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "winRate": 1,
-      "pd": 4,
-      "buchholz": 0
-    },
-    {
-      "name": "Jonah",
       "games": 1,
       "wins": 1,
       "losses": 0,
@@ -123,6 +114,24 @@
       "buchholz": 1
     },
     {
+      "name": "Honey",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": 1,
+      "buchholz": 2
+    },
+    {
+      "name": "Bern",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -1,
+      "buchholz": 2
+    },
+    {
       "name": "Mike",
       "games": 2,
       "wins": 1,
@@ -139,6 +148,15 @@
       "winRate": 0.5,
       "pd": -6,
       "buchholz": 2
+    },
+    {
+      "name": "Jonah",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 0.5,
+      "pd": -6,
+      "buchholz": 1
     },
     {
       "name": "Cha",
@@ -222,15 +240,6 @@
       "buchholz": 3
     },
     {
-      "name": "Bern",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRate": 0,
-      "pd": -11,
-      "buchholz": 2
-    },
-    {
       "name": "Pau",
       "games": 1,
       "wins": 0,
@@ -285,15 +294,6 @@
       "buchholz": 0
     },
     {
-      "name": "Henry",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "winRate": 0,
-      "pd": 0,
-      "buchholz": 0
-    },
-    {
       "name": "Janine",
       "games": 0,
       "wins": 0,
@@ -324,30 +324,7 @@
   "live": {
     "courts": [
       {
-        "num": 2,
-        "a": [
-          "Biboy",
-          "Al"
-        ],
-        "b": [
-          "Aira",
-          "Mimey"
-        ]
-      },
-      {
-        "num": 3,
-        "a": [
-          "Henry",
-          "Bern"
-        ],
-        "b": [
-          "Honey",
-          "Jonah"
-        ]
-      }
-    ],
-    "upcoming": [
-      {
+        "num": 1,
         "a": [
           "Pau",
           "Justin"
@@ -357,6 +334,19 @@
           "JR"
         ]
       },
+      {
+        "num": 2,
+        "a": [
+          "Biboy",
+          "Al"
+        ],
+        "b": [
+          "Aira",
+          "Mimey"
+        ]
+      }
+    ],
+    "upcoming": [
       {
         "a": [
           "Gelo",
