@@ -1,10 +1,10 @@
 {
-  "name": "Badminton Queue",
-  "short_name": "Badminton",
+  "name": "Palowers",
+  "short_name": "Palowers",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f3ee",
+  "background_color": "#0a2233",
   "theme_color": "#0d7a6f",
   "icons": [
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
