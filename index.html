@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-11-30.8">
+<meta name="build" content="2026-12-01.1">
 <title>Badminton Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -123,7 +123,8 @@ td.nm{white-space:normal;min-width:0}
 .empty .ico{font-size:2.4rem}
 .empty p{max-width:40ch;margin:10px auto 0}
 </style>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -222,13 +223,146 @@ document.getElementById('app').addEventListener('click', e => {
   render(lastData);
 });
 
+// ---------- data source: Firebase live subscription, JSON pipeline as fallback ----------
+// The app pushes a spectator-safe snapshot (names only — no finance, no gender/level)
+// to the Realtime Database on every change; a subscription renders it the moment it
+// lands. If Firebase cannot load (blocked CDN, no network) this page falls back to
+// polling the GitHub Pages JSON pipeline exactly as before.
+const FB_CONFIG = {
+  apiKey: 'AIzaSyDye1aTQJpQLGZSbN05jAgHgBLIksePWUk',
+  authDomain: 'palowers-badminton-app.firebaseapp.com',
+  databaseURL: 'https://palowers-badminton-app-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'palowers-badminton-app'
+};
+
+// Standings math — a direct port of build-standings.js for a single snapshot.
+// Ranking: win rate > point diff > Buchholz median > total wins; 0-game players last.
+// The shown session is the newest by start time (the one live in the app); a fresh
+// restart has no matches, so the page shows a zeroed roster. The podium comes from
+// that session's champions once it has ended.
+function fromSnapshot(d){
+  if (!d || !Array.isArray(d.players) || !d.session) return null;
+  const playersById = {};
+  d.players.forEach(p => { if (p && p.id) playersById[p.id] = p; });
+  const byStarted = new Map();
+  const addS = s => {
+    if (!s || typeof s !== 'object') return;
+    const key = s.started || 0;
+    const agg = byStarted.get(key) || { started:key, ended:false, champions:[], matchById:{}, src:null };
+    (Array.isArray(s.matches) ? s.matches : []).forEach(m => {
+      if (m && m.id && !agg.matchById[m.id]) agg.matchById[m.id] = m;
+    });
+    if (s.ended) agg.ended = true;
+    if (Array.isArray(s.champions) && s.champions.length) agg.champions = s.champions;
+    if (!agg.src) agg.src = s;
+    byStarted.set(key, agg);
+  };
+  addS(d.session);
+  (Array.isArray(d.archive) ? d.archive : []).forEach(addS);
+  const target = [...byStarted.values()].sort((a, b) => a.started - b.started).pop();
+  if (!target) return null;
+
+  const matches = Object.values(target.matchById).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const stats = {};
+  const ensure = (id, name) => {
+    if (!stats[id]){
+      const p = playersById[id];
+      stats[id] = { id, name: (p ? p.name : name || '?'), games:0, wins:0, losses:0, pd:0, opponents:[] };
+    } else if (!playersById[id] && name){ stats[id].name = name; }
+    return stats[id];
+  };
+  for (const m of matches){
+    const aWon = m.scoreA > m.scoreB;
+    for (const p of (m.a || [])){
+      const st = ensure(p.id, p.name);
+      st.games++; st.pd += (m.scoreA || 0) - (m.scoreB || 0);
+      aWon ? st.wins++ : st.losses++;
+      (m.b || []).forEach(o => st.opponents.push(o.id));
+    }
+    for (const p of (m.b || [])){
+      const st = ensure(p.id, p.name);
+      st.games++; st.pd += (m.scoreB || 0) - (m.scoreA || 0);
+      aWon ? st.losses++ : st.wins++;
+      (m.a || []).forEach(o => st.opponents.push(o.id));
+    }
+  }
+  const winsOf = id => (stats[id] || {}).wins || 0;
+  const rows = Object.values(stats).map(st => {
+    const ow = st.opponents.map(winsOf).sort((a, b) => a - b);
+    const buch = ow.length >= 3 ? ow.slice(1, -1).reduce((x, y) => x + y, 0)
+                                : ow.reduce((x, y) => x + y, 0);
+    return {
+      name: st.name, games: st.games, wins: st.wins, losses: st.losses,
+      winRate: st.games ? st.wins / st.games : 0,
+      pd: st.pd, buchholz: buch,
+    };
+  });
+  const seenNames = new Set(rows.map(r => r.name));
+  for (const p of Object.values(playersById)){
+    if (!seenNames.has(p.name)) rows.push({ name:p.name, games:0, wins:0, losses:0, winRate:0, pd:0, buchholz:0 });
+  }
+  rows.sort((a, b) =>
+    (b.games > 0) - (a.games > 0) ||
+    b.winRate - a.winRate || b.pd - a.pd ||
+    b.buchholz - a.buchholz || b.wins - a.wins ||
+    a.games - b.games || a.name.localeCompare(b.name));
+
+  const champions = (target.ended && Array.isArray(target.champions))
+    ? target.champions
+        .map(id => {
+          const p = playersById[id];
+          const name = p ? p.name : (matches.flatMap(m => [...(m.a || []), ...(m.b || [])]).find(x => x.id === id) || {}).name;
+          return rows.find(r => r.name === name);
+        })
+        .filter(Boolean)
+    : [];
+
+  // Names only — spectators see who is playing and who is queued, no scores
+  const src = target.src || {};
+  const live = {
+    courts: (Array.isArray(src.courts) ? src.courts : [])
+      .filter(c => c && c.match)
+      .map(c => ({ num:c.num, a:c.match.a.map(p => p.name), b:c.match.b.map(p => p.name) })),
+    upcoming: (Array.isArray(src.staged) ? src.staged : [])
+      .map(s => ({ a:s.a.map(p => p.name), b:s.b.map(p => p.name) })),
+  };
+  return {
+    ended: !!(target.ended && champions.length),
+    updated: d.ts || Date.now(),
+    sessionDate: target.started || Date.now(),
+    champions, rows, live,
+  };
+}
+
+let fbOK = false;
+function renderFrom(snap){
+  const d = fromSnapshot(snap);
+  if (d){ lastUpdated = null; loaded = true; render(d); }
+}
+function tryFirebase(){
+  if (typeof firebase === 'undefined') return;
+  try{
+    firebase.initializeApp(FB_CONFIG);
+    const ref = firebase.database().ref('public');
+    ref.on('value', s => { fbOK = true; renderFrom(s.val()); }, () => { if (!fbOK) jsonStart(); });
+  }catch(e){ jsonStart(); }
+}
+tryFirebase();
+
+// JSON pipeline fallback (also still runs if Firebase errors out before connecting)
+let loaded = false, lastUpdated = null;
+function jsonStart(){
+  if (fbOK) return;
+  load();
+  try{
+    const w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){ postMessage(0); }, 30000);'])));
+    w.onmessage = () => { load(); checkNewer(); };
+  }catch(e){ setInterval(() => { load(); checkNewer(); }, 30000); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden){ load(); checkNewer(); } });
+}
+
 // Cache-bust: GitHub Pages serves standings.json with a 10-minute cache,
 // so a plain reload can show stale data — the query key bypasses it.
-// Polling runs in a Web Worker because browsers throttle timers in
-// background tabs (an inactive PC tab would otherwise poll at most once
-// per minute or stop entirely); a visibilitychange catch-up also refreshes
-// the instant the tab becomes active again.
-let loaded = false, lastUpdated = null;
 function load(){
   fetch('standings.json?v=' + Date.now())
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -237,12 +371,6 @@ function load(){
     })
     .catch(() => { if (!loaded) render(null); });
 }
-load();
-try{
-  const w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){ postMessage(0); }, 30000);'])));
-  w.onmessage = () => { load(); checkNewer(); };
-}catch(e){ setInterval(() => { load(); checkNewer(); }, 30000); }
-document.addEventListener('visibilitychange', () => { if (!document.hidden){ load(); checkNewer(); } });
 
 // Self-update: the cached HTML shell can lag the deployed one by up to 10
 // minutes (Pages caches it), so poll our own page for a newer build stamp
