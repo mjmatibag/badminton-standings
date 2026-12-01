@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.10">
+<meta name="build" content="2026-12-01.11">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -1362,7 +1362,7 @@ function renderPresent(){
     <p class="pv-updated"><span class="pv-live">Live</span> · updated ${esc(stamp)}
       ${session.ended ? '<button class="btn good sm" data-act="shotStandings" style="margin-left:8px">📸 Save standings image</button>' : ''}
       <button class="btn ghost sm" data-act="openPresent" style="margin-left:8px">Open on second screen ↗</button>
-      <a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Online page ↗</a></p></div>`;
+      <a class="btn ghost sm" href="${FB_ON ? (location.origin + '/view/?h=' + fbUid) : SHARE_URL}" target="_blank" rel="noopener">🌐 Online page ↗</a></p></div>`;
 }
 
 function shotStandings(){
@@ -1707,7 +1707,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.50 · synced to Firebase' : 'Offline app 1.50 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.51 · synced to Firebase' : 'Offline app 1.51 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
