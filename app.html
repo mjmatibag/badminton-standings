@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.7">
+<meta name="build" content="2026-12-01.8">
 <title>Badminton Queue</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -1003,7 +1003,12 @@ function fbPush(){
       archive: (archive || []).map(pubSession),
       ts
     };
-    fbDb.ref().update({ ['hosts/' + fbUid]: full, ['public/' + fbUid]: pub })
+    // Subpath update — writing the whole slot object would clobber sibling
+    // host-scoped data like qmList on every save.
+    const hb = 'hosts/' + fbUid + '/';
+    fbDb.ref().update({ [hb + 'players']: full.players, [hb + 'session']: full.session,
+                        [hb + 'archive']: full.archive, [hb + 'ts']: ts,
+                        ['public/' + fbUid]: pub })
       .then(() => { fbFailed = false; })
       .catch(() => { fbFailed = true; toast('Cloud sync failed — will retry when back online'); });
   }catch(e){ fbFailed = true; }
@@ -1015,8 +1020,16 @@ function fbLoad(){
       players = d.players;
       session = normalize(d.session);
       archive = Array.isArray(d.archive) ? d.archive : [];
-      // The cloud is the source of truth for host-scoped settings in cloud mode
-      qmList = Array.isArray(d.qmList) ? d.qmList : [];
+      // The cloud is the source of truth for host-scoped settings in cloud
+      // mode — except when the cloud has none and this device does (e.g. a
+      // write race wiped it): recover the local list and push it back up.
+      if (Array.isArray(d.qmList)){
+        qmList = d.qmList;
+      } else {
+        const localQm = lsGet('bq_qmlist', null);
+        qmList = Array.isArray(localQm) ? localQm : [];
+        if (Array.isArray(localQm) && localQm.length) saveQmList();
+      }
       lsSet('bq_qmlist', qmList);
       normalizePlayers();
       sel = []; selTeam = {}; openMenu = null; editId = null;
@@ -1694,11 +1707,11 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app v48 · synced to Firebase' : 'Offline app v48 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app v49 · synced to Firebase' : 'Offline app v49 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
-      <button class="btn ghost sm" data-act="toggleAutoExp" title="${FB_ON ? 'Auto-upload finished matches to the GitHub standings pipeline (fallback view)' : 'Auto-save an export file after every finished match'}">${FB_ON ? 'GitHub upload' : 'Auto-export'}: ${autoExport?'On':'Off'}</button>
+      ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
-      <button class="btn ghost sm" data-act="ghSync">☁ Sync: ${ghTok()?'On':'Off'}</button>${ghTok()?'<button class="btn ghost sm" data-act="ghEdit" title="Change or remove the GitHub token">✎</button>':''}${('showDirectoryPicker' in window) ? `<button class="btn ghost sm" data-act="saveDir" title="Choose where exports are saved">📁 ${saveDir ? esc(saveDir.name) : 'Set folder'}</button>` : ''}
+      ${(ghTok() || !FB_ON) ? `<button class="btn ghost sm" data-act="ghSync">☁ Sync: ${ghTok()?'On':'Off'}</button>${ghTok()?'<button class="btn ghost sm" data-act="ghEdit" title="Change or remove the GitHub token">✎</button>':''}` : ''}${('showDirectoryPicker' in window) ? `<button class="btn ghost sm" data-act="saveDir" title="Choose where exports are saved">📁 ${saveDir ? esc(saveDir.name) : 'Set folder'}</button>` : ''}
       <label class="btn ghost sm" style="cursor:pointer">Import<input type="file" id="impFile" accept=".json,application/json" hidden></label></span>
     </div>
     ${archive.length ? `<p style="margin:8px 0 0">${archive.length} archived session${archive.length===1?'':'s'} kept on this device.</p>` : ''}
