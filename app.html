@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.12">
+<meta name="build" content="2026-12-01.13">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -282,6 +282,9 @@ const saved = lsGet(LS.session, null);
 if (saved && typeof saved === 'object' && Array.isArray(saved.matches)) session = normalize(saved);
 normalizePlayers();
 let archive = lsGet(LS.archive, []);
+/* all-time stats: host-scoped (cloud `hosts/<uid>/stats`), never public */
+let stats = lsGet('bq_stats_v1', null);
+if (!validStats(stats)){ stats = seedStats(); lsSet('bq_stats_v1', stats); }
 
 function normalizePlayers(){
   const base = (typeof session !== 'undefined' && session && session.started) || Date.now();
@@ -541,6 +544,13 @@ function uploadQr(file){
       try { url = c.toDataURL('image/jpeg', 0.85); } catch(e){ url = rd.result; }
       qrCodes[session.qm] = url;
       lsSet('bq_qr_codes', qrCodes);
+      // GCash QRs are finance data — save to the host's own private cloud
+      // slot so they follow the host across devices (localStorage is just
+      // the offline mirror).
+      if (FB_ON && fbReady && fbUid){
+        fbDb.ref('hosts/' + fbUid + '/qrCodes').set(qrCodes)
+          .catch(() => toast('Could not save the QR to the cloud'));
+      }
       render();
       toast('GCash QR saved for ' + session.qm);
     };
@@ -548,6 +558,111 @@ function uploadQr(file){
     img.src = rd.result;
   };
   rd.readAsDataURL(file);
+}
+
+/* ---------- all-time statistics ----------
+ * `stats.base` is a one-time seed from the archive (aggregates + titles);
+ * `stats.log` records every match since launch. Displayed numbers are always
+ * a fold of the log over a copy of base, so undo and score edits stay exact.
+ * Streaks fold from the log only, so they start counting at launch — seeded
+ * sessions contribute none. Titles/podiums are counted once per ended session
+ * and incremented/decremented at end/restart, never derived from the log. */
+function validStats(s){
+  return !!s && typeof s === 'object' && s.v === 1 && typeof s.seedTs === 'number'
+    && !!s.base && typeof s.base === 'object' && Array.isArray(s.log);
+}
+function newStatsBase(){
+  return { players:{}, partners:{}, opponents:{}, titles:{}, podiums:{} };
+}
+function statsLogEntry(m){
+  return { id:m.id, ts:m.ts || 0,
+    a:(m.a || []).map(p => ({ id:p.id, name:p.name })),
+    b:(m.b || []).map(p => ({ id:p.id, name:p.name })),
+    scoreA:m.scoreA || 0, scoreB:m.scoreB || 0 };
+}
+function statsBump(root, p1, p2, won){
+  if (!root[p1]) root[p1] = {};
+  if (!root[p1][p2]) root[p1][p2] = { g:0, w:0 };
+  const e = root[p1][p2];
+  e.g++; if (won) e.w++;
+}
+function statsFoldMatch(base, m){
+  const ensure = (pid, name) => {
+    if (!base.players[pid]) base.players[pid] = { name: name || '?', games:0, wins:0, losses:0, pd:0 };
+    else if (name) base.players[pid].name = name;
+    return base.players[pid];
+  };
+  const aWon = m.scoreA > m.scoreB;
+  (m.a || []).forEach(p => { const st = ensure(p.id, p.name);
+    st.games++; st.pd += m.scoreA - m.scoreB; if (aWon) st.wins++; else st.losses++; });
+  (m.b || []).forEach(p => { const st = ensure(p.id, p.name);
+    st.games++; st.pd += m.scoreB - m.scoreA; if (!aWon) st.wins++; else st.losses++; });
+  (m.a || []).forEach(x => (m.b || []).forEach(y => {
+    statsBump(base.opponents, x.id, y.id, aWon);
+    statsBump(base.opponents, y.id, x.id, !aWon);
+  }));
+  const [p1, p2] = m.a || [];
+  if (p1 && p2){
+    statsBump(base.partners, p1.id, p2.id, aWon);
+    statsBump(base.partners, p2.id, p1.id, aWon);
+  }
+  const [q1, q2] = m.b || [];
+  if (q1 && q2){
+    statsBump(base.partners, q1.id, q2.id, !aWon);
+    statsBump(base.partners, q2.id, q1.id, !aWon);
+  }
+}
+function statsApplyEndTitles(base, champions){
+  const c = champions || [];
+  if (c[0]) base.titles[c[0]] = (base.titles[c[0]] || 0) + 1;
+  c.slice(0,3).forEach(id => { base.podiums[id] = (base.podiums[id] || 0) + 1; });
+}
+function statsRemoveEndTitles(base, champions){
+  const c = champions || [];
+  if (c[0] && base.titles[c[0]]) base.titles[c[0]]--;
+  c.slice(0,3).forEach(id => { if (base.podiums[id]) base.podiums[id]--; });
+}
+// one-time seed: archived sessions fold into base (their streaks are lost —
+// noted in the UI); the live session's matches go into the log so undo and
+// score edits keep working on them from day one
+function seedStats(){
+  const st = { v:1, seedTs:Date.now(), base:newStatsBase(), log:[] };
+  (archive || []).forEach(s => {
+    (s.matches || []).forEach(m => statsFoldMatch(st.base, m));
+    if (s.ended) statsApplyEndTitles(st.base, s.champions || []);
+  });
+  (session.matches || []).forEach(m => st.log.push(statsLogEntry(m)));
+  if (session.ended) statsApplyEndTitles(st.base, session.champions || []);
+  return st;
+}
+function persistStats(){
+  lsSet('bq_stats_v1', stats);
+  if (FB_ON && fbReady && fbUid){
+    fbDb.ref('hosts/' + fbUid + '/stats').set(stats)
+      .catch(() => toast('Could not save stats to the cloud'));
+  }
+}
+// fold the log over a copy of base → current all-time numbers
+function computeAllStats(){
+  const base = JSON.parse(JSON.stringify(stats.base));
+  stats.log.forEach(m => statsFoldMatch(base, m));
+  const cur = {}, best = {};
+  stats.log.forEach(m => {
+    const aWon = m.scoreA > m.scoreB;
+    [[m.a, aWon], [m.b, !aWon]].forEach(([ps, won]) => (ps || []).forEach(p => {
+      cur[p.id] = won ? (cur[p.id] || 0) + 1 : 0;
+      best[p.id] = Math.max(best[p.id] || 0, cur[p.id]);
+    }));
+  });
+  const nameOf = id => { const p = byId(id); if (p) return p.name;
+    const lp = base.players[id]; return (lp && lp.name) || '?'; };
+  return { base, rows: Object.keys(base.players).map(id => {
+    const s = base.players[id];
+    return { id, name:nameOf(id), games:s.games, wins:s.wins, losses:s.losses, pd:s.pd,
+      winRate: s.games ? s.wins / s.games : 0, avgPd: s.games ? s.pd / s.games : 0,
+      titles: base.titles[id] || 0, podiums: base.podiums[id] || 0,
+      curStreak: cur[id] || 0, bestStreak: best[id] || 0 };
+  }) };
 }
 function lastGameEnd(){
   const out = {};
@@ -675,6 +790,9 @@ function finish(cid){
   session.matches.push({ id:uid(), ts:Date.now(),
                          a:c.match.a, b:c.match.b, scoreA:sa, scoreB:sb, court:c.num });
   c.match = null;
+  // all-time stats: the finished match joins the log (same id → undo/edit stay in step)
+  stats.log.push(statsLogEntry(session.matches[session.matches.length - 1]));
+  persistStats();
   persist(); render();
   if (autoExport){
     if (!FB_ON) exportData();
@@ -764,6 +882,9 @@ function togglePaid(pid){
 function undo(){
   if (!session.matches.length) return toast('No results to undo');
   const last = session.matches.pop();
+  // drop the matching stats log entry so the fold recomputes without it
+  const li = stats.log.findIndex(x => x.id === last.id);
+  if (li >= 0){ stats.log.splice(li, 1); persistStats(); }
   armed = null; persist(); render();
   // standings changed — keep the shareable view in step
   if (autoExport){
@@ -772,8 +893,11 @@ function undo(){
   }
 }
 function restartSession(){
+  // an ended-then-restarted session must not double-count its titles/podiums
+  const wasEnded = session.ended, champs = session.champions;
   session = freshSession();
   session.started = Date.now();
+  if (wasEnded){ statsRemoveEndTitles(stats.base, champs); persistStats(); }
   sel = []; selTeam = {}; openMenu = null;
   armed = null; persist(); render();
   toast('Session restarted — results cleared, idle timers reset');
@@ -786,6 +910,9 @@ function endSession(){
   const rows = computeStandings().filter(r => r.games > 0);
   session.ended = true;
   session.champions = rows.slice(0,3).map(r => r.id);
+  // count this ended session's title + podiums once (undone by restartSession)
+  statsApplyEndTitles(stats.base, session.champions);
+  persistStats();
   // wrap up: nobody plays after the session ends — check everyone out,
   // clear the staged queue and the pick list
   session.checkouts = [...new Set(session.checkouts.concat(activePlayers().map(p => p.id)))];
@@ -1031,6 +1158,31 @@ function fbLoad(){
         if (Array.isArray(localQm) && localQm.length) saveQmList();
       }
       lsSet('bq_qmlist', qmList);
+      // GCash QR codes: same pattern — cloud wins, local recovers a wipe.
+      if (d.qrCodes && typeof d.qrCodes === 'object' && !Array.isArray(d.qrCodes)){
+        qrCodes = d.qrCodes;
+      } else {
+        const localQr = lsGet('bq_qr_codes', null);
+        if (localQr && typeof localQr === 'object' && !Array.isArray(localQr) && Object.keys(localQr).length){
+          qrCodes = localQr;
+          fbDb.ref('hosts/' + fbUid + '/qrCodes').set(qrCodes).catch(() => {});
+        } else qrCodes = {};
+      }
+      lsSet('bq_qr_codes', qrCodes);
+      // All-time stats: cloud wins; absent + local exists → recover + push;
+      // absent everywhere → the boot-time seed from archive stands.
+      if (validStats(d.stats)){
+        stats = d.stats;
+      } else {
+        // cloud has none: adopt the local copy if it has anything in it —
+        // on a brand-new device the boot seed came from an empty local
+        // archive, so prefer a fresh seed from the archive just loaded.
+        const localStats = lsGet('bq_stats_v1', null);
+        stats = validStats(localStats) ? localStats : seedStats();
+        if (!Object.keys(stats.base.players).length && !stats.log.length) stats = seedStats();
+        fbDb.ref('hosts/' + fbUid + '/stats').set(stats).catch(() => {});
+      }
+      lsSet('bq_stats_v1', stats);
       normalizePlayers();
       sel = []; selTeam = {}; openMenu = null; editId = null;
       persist(); render();
@@ -1159,6 +1311,7 @@ function render(){
   if (view === 'standings'){ app.innerHTML = renderPresent(); return; }
   if (view === 'finance'){ app.innerHTML = renderFinancePage(); return; }
   if (view === 'history'){ app.innerHTML = renderHistoryPage(); return; }
+  if (view === 'stats'){ app.innerHTML = renderStatsPage(); return; }
   if (view === 'courts'){ app.innerHTML = renderCourtsPage(); return; }
   // ended sessions keep the normal play view — everyone is checked out,
   // the podium/final standings live on the Standings tab, and the header
@@ -1189,6 +1342,7 @@ const tabBar = () => `<div class="tabs">
   <button class="tab${view==='courts'?' on':''}" data-act="tabCourts">🏟 Courts</button>
   <button class="tab${view==='standings'?' on':''}" data-act="tabStandings">📊 Standings</button>
   <button class="tab${view==='history'?' on':''}" data-act="tabHistory">📜 History</button>
+  <button class="tab${view==='stats'?' on':''}" data-act="tabStats">📈 Stats</button>
   <button class="tab${view==='finance'?' on':''}" data-act="tabFinance">💰 Finance</button></div>`;
 
 function renderArrivals(){
@@ -1249,6 +1403,100 @@ function renderHistoryPage(){
   return `${tabBar()}<div class="head"><h1>📜 Game history</h1>
     <span class="tag">${session.matches.length} game${session.matches.length===1?'':'s'} this session</span></div>` +
     renderHistory(true) + renderFoot();
+}
+
+/* ---------- all-time stats page (host-only) ---------- */
+let statId = null, statSortKey = null, statSortDir = -1;
+const STAT_SORT_DEFAULT = { name:1, games:-1, winRate:-1, avgPd:-1, titles:-1, bestStreak:-1 };
+function statHeadCell(label, key){
+  const on = statSortKey === key;
+  const ind = on ? `<span class="sort-ind">${statSortDir>0?'▴':'▾'}</span>` : '';
+  return `<th data-act="statSort" data-key="${key}">${label}${ind}</th>`;
+}
+function renderStatsPage(){
+  const all = computeAllStats();
+  const totalMatches = stats.log.length;
+  const since = new Date(stats.seedTs).toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+  let body;
+  if (statId){
+    body = renderStatPlayer(all, statId);
+  } else {
+    let rows = all.rows.slice();
+    if (statSortKey){
+      rows.sort((a,b) => {
+        const av = a[statSortKey], bv = b[statSortKey];
+        const c = typeof av === 'string' ? statSortDir * av.localeCompare(bv) : statSortDir * (av - bv);
+        return c || a.name.localeCompare(b.name);
+      });
+    } else {
+      rows.sort((a,b) => (b.games - a.games) || (b.winRate - a.winRate) || a.name.localeCompare(b.name));
+    }
+    if (!rows.length){
+      body = `<div class="card"><p class="muted" style="margin:0">No games recorded yet — finish a match to start the all-time table.</p></div>`;
+    } else {
+      body = `<div class="card"><h2>All players</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th>${statHeadCell('Player','name')}${statHeadCell('Games','games')}
+        <th>W–L</th>${statHeadCell('Win%','winRate')}${statHeadCell('Avg PD','avgPd')}
+        ${statHeadCell('🏆','titles')}${statHeadCell('Streak','bestStreak')}</tr></thead>
+      <tbody>${rows.map((r, i) => {
+        const streak = r.curStreak > 0 ? `W${r.curStreak} · best ${r.bestStreak}`
+          : (r.bestStreak ? `best ${r.bestStreak}` : '—');
+        return `<tr data-act="statPlayer" data-id="${r.id}" style="cursor:pointer">
+          <td class="muted">${i+1}</td>
+          <td class="nm"><span class="pnm">${esc(r.name)}</span></td>
+          <td>${r.games}</td>
+          <td>${r.wins}–${r.losses}</td>
+          <td>${Math.round(r.winRate*100)}%</td>
+          <td class="${r.avgPd>0?'pos':r.avgPd<0?'neg':''}">${r.avgPd>0?'+':''}${Math.round(r.avgPd*10)/10}</td>
+          <td>${r.titles || ''}</td>
+          <td class="muted sm">${streak}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+    <p class="sm muted" style="margin:10px 0 0">Tap a player for partners, matchups and streaks. Seeded from archived sessions — win streaks count from ${esc(since)} (${stats.log.length} match${totalMatches===1?'':'es'} since).</p></div>`;
+    }
+  }
+  return `${tabBar()}<div class="head"><h1>📈 All-time stats</h1>
+    <span class="tag">since ${esc(since)} · ${totalMatches} match${totalMatches===1?'':'es'} recorded</span></div>` +
+    body + renderFoot();
+}
+function renderStatPlayer(all, pid){
+  const row = all.rows.find(r => r.id === pid);
+  const back = `<p class="row center"><button class="btn ghost sm" data-act="statBack">← All players</button></p>`;
+  if (!row) return `<div class="card"><p class="muted" style="margin:0">No stats for this player yet.</p></div>` + back;
+  const relEntries = map => Object.keys((map[pid] || {})).map(o => ({ id:o, g:map[pid][o].g, w:map[pid][o].w }));
+  const extreme = (map, dir, minG) => {
+    const es = relEntries(map).filter(e => e.g >= minG);
+    if (!es.length) return null;
+    es.sort((a,b) => dir * ((b.w/b.g) - (a.w/a.g)) || b.g - a.g);
+    return es[0];
+  };
+  const nm = id => { const p = byId(id); if (p) return p.name;
+    const lp = all.base.players[id]; return (lp && lp.name) || '?'; };
+  const relRow = (label, e, fmt) => e
+    ? `<div class="res"><span>${label}</span><b>${esc(nm(e.id))}</b><span class="lvl">${fmt(e)}</span></div>`
+    : `<div class="res"><span>${label}</span><b class="muted">—</b></div>`;
+  const pct = e => Math.round((e.w/e.g)*100) + '% · ' + e.g + ' game' + (e.g===1?'':'s');
+  const streak = row.curStreak > 0 ? `${row.curStreak} win${row.curStreak===1?'':'s'} in a row`
+    : 'No active win streak';
+  return `<div class="card"><h2>${esc(row.name)}</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Games</th><th>W–L</th><th>Win%</th><th>Avg PD</th><th>🏆 Titles</th><th>🥈 Podiums</th></tr></thead>
+      <tbody><tr><td>${row.games}</td><td>${row.wins}–${row.losses}</td>
+        <td>${Math.round(row.winRate*100)}%</td>
+        <td class="${row.avgPd>0?'pos':row.avgPd<0?'neg':''}">${row.avgPd>0?'+':''}${Math.round(row.avgPd*10)/10}</td>
+        <td>${row.titles}</td><td>${row.podiums}</td></tr></tbody>
+    </table></div>
+    <h2 style="margin-top:14px">Partners</h2>
+    ${relRow('🤝 Best partner', extreme(all.base.partners, 1, 2), pct)}
+    ${relRow('☹ Worst partner', extreme(all.base.partners, -1, 2), pct)}
+    <h2 style="margin-top:14px">Matchups</h2>
+    ${relRow('🎯 Favorite victim', extreme(all.base.opponents, 1, 2), pct)}
+    ${relRow('😈 Nemesis', extreme(all.base.opponents, -1, 2), pct)}
+    <h2 style="margin-top:14px">Streaks</h2>
+    <p class="sm" style="margin:0">${streak} · best ${row.bestStreak} win${row.bestStreak===1?'':'s'} in a row</p>
+    <p class="sm muted" style="margin:6px 0 0">Partner/matchup rates need at least 2 games together to count.</p>
+  </div>` + back;
 }
 
 function renderFinance(){
@@ -1704,6 +1952,9 @@ function saveMatchEdit(){
   if (!validFinal(w, l)) return toast(
     'Invalid final score. Valid: 35–0…33, deuce win by 2 (36–34 … 40–38), or the 40 cap (40–39).');
   m.scoreA = sa; m.scoreB = sb;
+  // corrected scores flow into the log entry — the recompute fixes W–L, PD and streaks
+  const lm = stats.log.find(x => x.id === m.id);
+  if (lm){ lm.scoreA = sa; lm.scoreB = sb; persistStats(); }
   editMatchId = null; persist(); render(); toast('Score updated — standings recalculated');
   // push the correction so the shareable live standings follow
   if (autoExport){
@@ -1715,7 +1966,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.52 · synced to Firebase' : 'Offline app 1.52 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.53 · synced to Firebase' : 'Offline app 1.53 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
@@ -1761,6 +2012,15 @@ function runAct(btn){
   else if (a==='tabStandings'){ if (location.hash !== '#standings') location.hash = 'standings'; else render(); }
   else if (a==='tabFinance'){ view = 'finance'; history.replaceState(null, '', location.pathname + location.search); render(); }
   else if (a==='tabHistory'){ view = 'history'; history.replaceState(null, '', location.pathname + location.search); render(); }
+  else if (a==='tabStats'){ view = 'stats'; statId = null; history.replaceState(null, '', location.pathname + location.search); render(); }
+  else if (a==='statSort'){
+    const key = btn.dataset.key;
+    if (statSortKey === key){ statSortDir *= -1; }
+    else { statSortKey = key; statSortDir = STAT_SORT_DEFAULT[key] || -1; }
+    render();
+  }
+  else if (a==='statPlayer'){ statId = btn.dataset.id; render(); }
+  else if (a==='statBack'){ statId = null; render(); }
   else if (a==='openPresent'){ window.open(location.href.split('#')[0] + '#standings', 'bq-present'); }
   else if (a==='rosterTap') rosterTap(id);
   else if (a==='stageMatch') stageMatch();
