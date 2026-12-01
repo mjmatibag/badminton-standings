@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.13">
+<meta name="build" content="2026-12-01.14">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -659,7 +659,7 @@ function computeAllStats(){
   return { base, rows: Object.keys(base.players).map(id => {
     const s = base.players[id];
     return { id, name:nameOf(id), games:s.games, wins:s.wins, losses:s.losses, pd:s.pd,
-      winRate: s.games ? s.wins / s.games : 0, avgPd: s.games ? s.pd / s.games : 0,
+      wl:s.wins, winRate: s.games ? s.wins / s.games : 0, avgPd: s.games ? s.pd / s.games : 0,
       titles: base.titles[id] || 0, podiums: base.podiums[id] || 0,
       curStreak: cur[id] || 0, bestStreak: best[id] || 0 };
   }) };
@@ -1407,7 +1407,7 @@ function renderHistoryPage(){
 
 /* ---------- all-time stats page (host-only) ---------- */
 let statId = null, statSortKey = null, statSortDir = -1;
-const STAT_SORT_DEFAULT = { name:1, games:-1, winRate:-1, avgPd:-1, titles:-1, bestStreak:-1 };
+const STAT_SORT_DEFAULT = { name:1, games:-1, wl:-1, winRate:-1, avgPd:-1, titles:-1, bestStreak:-1 };
 function statHeadCell(label, key){
   const on = statSortKey === key;
   const ind = on ? `<span class="sort-ind">${statSortDir>0?'▴':'▾'}</span>` : '';
@@ -1437,7 +1437,7 @@ function renderStatsPage(){
       body = `<div class="card"><h2>All players</h2>
     <div class="tbl"><table>
       <thead><tr><th>#</th>${statHeadCell('Player','name')}${statHeadCell('Games','games')}
-        <th>W–L</th>${statHeadCell('Win%','winRate')}${statHeadCell('Avg PD','avgPd')}
+        ${statHeadCell('W–L','wl')}${statHeadCell('Win%','winRate')}${statHeadCell('Avg PD','avgPd')}
         ${statHeadCell('🏆','titles')}${statHeadCell('Streak','bestStreak')}</tr></thead>
       <tbody>${rows.map((r, i) => {
         const streak = r.curStreak > 0 ? `W${r.curStreak} · best ${r.bestStreak}`
