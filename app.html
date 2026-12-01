@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.6">
+<meta name="build" content="2026-12-01.7">
 <title>Badminton Queue</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0d7a6f">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171a">
 <style>
 /* Layout: single-column scorekeeper app; scoreboard hero card, chip lists, dense table */
 :root{
@@ -146,6 +151,7 @@ td.nm,th.nm{white-space:normal;min-width:0}
 .pod.p3{border-color:var(--bronze)}
 [hidden]{display:none!important}
 .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.foot .row{flex-wrap:wrap;gap:6px}
 .toast{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(18px + env(safe-area-inset-bottom,0px));
@@ -482,11 +488,42 @@ let rosterDir = lsGet('bq_rdir', '');   // '' = per-criterion default (level: de
 let autoExport = lsGet('bq_autoexp', true);
 let finFilter = lsGet('bq_finfilter', 'all');   // all | unpaid | paid
 let finLvl = lsGet('bq_finlvl', 'all');         // all | beginner | intermediate | advanced
-/* queue master + their GCash QR codes (kept across sessions, per device) */
+/* queue master + their GCash QR codes (kept across sessions, per device).
+ * The QM list itself is host-scoped: cloud hosts keep it in their own
+ * Firebase slot (it follows them across devices); a brand-new host starts
+ * with an empty list and adds their own. The offline file:// app keeps the
+ * legacy default list per device. */
 const QM_LIST = ['Joco','MJ','Jirah','Aira','Mike','Pau'];
+let qmList = lsGet('bq_qmlist', null);
+if (!Array.isArray(qmList)) qmList = FB_ON ? [] : QM_LIST.slice();
 let qrCodes = lsGet('bq_qr_codes', {});   // QM name -> dataURL
 if (!qrCodes || typeof qrCodes !== 'object' || Array.isArray(qrCodes)) qrCodes = {};
 function setQm(name){ session.qm = name || ''; persist(); render(); }
+function saveQmList(){
+  lsSet('bq_qmlist', qmList);
+  if (FB_ON && fbReady && fbUid){
+    fbDb.ref('hosts/' + fbUid + '/qmList').set(qmList)
+      .catch(() => toast('Could not save the queue master list to the cloud'));
+  }
+}
+function addQm(){
+  const el = document.getElementById('qmNew');
+  const name = ((el && el.value) || '').trim();
+  if (!name) return toast('Type a name first');
+  if (name.length > 30) return toast('Name too long (30 characters max)');
+  if (qmList.some(n => n.toLowerCase() === name.toLowerCase())) return toast(name + ' is already a queue master');
+  qmList.push(name);
+  saveQmList(); render();
+  toast('Queue master added: ' + name);
+}
+function qmRemove(i){
+  const name = qmList[i];
+  if (name == null) return;
+  qmList.splice(i, 1);
+  if (session.qm === name) session.qm = qmList[0] || '';
+  saveQmList(); persist(); render();
+  toast('Removed ' + name);
+}
 function uploadQr(file){
   if (!session.qm) return toast('Select a queue master first');
   const rd = new FileReader();
@@ -978,6 +1015,9 @@ function fbLoad(){
       players = d.players;
       session = normalize(d.session);
       archive = Array.isArray(d.archive) ? d.archive : [];
+      // The cloud is the source of truth for host-scoped settings in cloud mode
+      qmList = Array.isArray(d.qmList) ? d.qmList : [];
+      lsSet('bq_qmlist', qmList);
       normalizePlayers();
       sel = []; selTeam = {}; openMenu = null; editId = null;
       persist(); render();
@@ -1233,10 +1273,18 @@ function renderFinance(){
     <div class="row">
       <select id="qmSelect">
         <option value="">— None —</option>
-        ${QM_LIST.map(n => `<option value="${n}"${session.qm === n ? ' selected' : ''}>${n}</option>`).join('')}
+        ${qmList.map(n => `<option value="${esc(n)}"${session.qm === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}
       </select>
       ${session.qm ? `<label class="btn ghost sm" style="cursor:pointer">${qmUrl ? '↻ Replace QR' : '⬆ Upload QR'}<input type="file" id="qmQr" accept="image/*" hidden></label>` : ''}
     </div>
+    <div class="row" style="margin-top:10px">
+      <input id="qmNew" type="text" maxlength="30" placeholder="New queue master's name">
+      <button class="btn sm" data-act="qmAdd">＋ Add</button>
+    </div>
+    ${qmList.length
+      ? `<p class="sm muted" style="margin:8px 0 0">Your queue masters: ${qmList.map((n, i) =>
+          `${esc(n)} <button class="x" data-act="qmRemove" data-id="${i}" title="Remove ${esc(n)}">✕</button>`).join(' · ')}</p>`
+      : `<p class="sm muted" style="margin:8px 0 0">No queue masters yet — add one above. The list is saved to your host account and follows you across devices.</p>`}
     ${session.qm && qmUrl ? `<div style="text-align:center;margin-top:12px">
         <img src="${qmUrl}" alt="GCash QR — ${esc(session.qm)}" style="max-width:240px;width:100%;border-radius:12px;border:1px solid var(--line);background:#fff">
         <p class="sm muted" style="margin:6px 0 0">GCash QR · ${esc(session.qm)} — payments go to the queue master</p></div>`
@@ -1646,9 +1694,9 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app v47 · synced to Firebase' : 'Offline app v47 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app v48 · synced to Firebase' : 'Offline app v48 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
-      <button class="btn ghost sm" data-act="toggleAutoExp">Auto-export: ${autoExport?'On':'Off'}</button>
+      <button class="btn ghost sm" data-act="toggleAutoExp" title="${FB_ON ? 'Auto-upload finished matches to the GitHub standings pipeline (fallback view)' : 'Auto-save an export file after every finished match'}">${FB_ON ? 'GitHub upload' : 'Auto-export'}: ${autoExport?'On':'Off'}</button>
       <button class="btn ghost sm" data-act="exportData">Export</button>
       <button class="btn ghost sm" data-act="ghSync">☁ Sync: ${ghTok()?'On':'Off'}</button>${ghTok()?'<button class="btn ghost sm" data-act="ghEdit" title="Change or remove the GitHub token">✎</button>':''}${('showDirectoryPicker' in window) ? `<button class="btn ghost sm" data-act="saveDir" title="Choose where exports are saved">📁 ${saveDir ? esc(saveDir.name) : 'Set folder'}</button>` : ''}
       <label class="btn ghost sm" style="cursor:pointer">Import<input type="file" id="impFile" accept=".json,application/json" hidden></label></span>
@@ -1745,6 +1793,8 @@ function runAct(btn){
   else if (a==='saveDir') chooseSaveFolder();
   else if (a==='rsortDir'){ rosterDir = (((rosterDir || (rosterSort==='level'?'desc':'asc')) === 'desc') ? 'asc' : 'desc'); lsSet('bq_rdir', rosterDir); render(); }
   else if (a==='toggleAutoExp'){ autoExport = !autoExport; lsSet('bq_autoexp', autoExport); render(); }
+  else if (a==='qmAdd'){ addQm(); }
+  else if (a==='qmRemove'){ qmRemove(parseInt(btn.dataset.id, 10)); }
   else if (a==='copyView' && FB_ON){
     const url = location.origin + '/view/?h=' + fbUid;
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject())
@@ -1814,6 +1864,13 @@ idbGet('bq_savedir').then(d => { if (saveDir = (d || null)) render(); });
 render();
 
 if (FB_ON) fbInit();
+
+// Installable app (https only): the no-op fetch handler is what makes
+// Chrome offer "Install app" — network-first, nothing cached, the app
+// is online-first anyway.
+if (FB_ON && 'serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){}
+}
 </script>
 </body>
 </html>
