@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.14">
+<meta name="build" content="2026-12-01.15">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -645,6 +645,13 @@ function persistStats(){
 // fold the log over a copy of base → current all-time numbers
 function computeAllStats(){
   const base = JSON.parse(JSON.stringify(stats.base));
+  // Firebase drops empty objects/arrays — a fresh seed can come back with
+  // null maps, so re-arm them before folding
+  base.players = base.players || {};
+  base.partners = base.partners || {};
+  base.opponents = base.opponents || {};
+  base.titles = base.titles || {};
+  base.podiums = base.podiums || {};
   stats.log.forEach(m => statsFoldMatch(base, m));
   const cur = {}, best = {};
   stats.log.forEach(m => {
@@ -1608,7 +1615,9 @@ function renderPresent(){
         <td>${r.games}</td></tr>`).join('')}
     </table></div>`;
   const pod = session.ended ? bigPodium(rowsAll) : '';
-  return `<div class="head"><div class="tabs">${tabBar()}</div></div>
+  // bare tabBar, same as the other pages — wrapping it in .head shifted the
+  // tabs down a little when this view opened
+  return `${tabBar()}
     <div id="pvwrap"><div class="pv-head">
       <p class="pv-title">🏸 ${session.ended ? 'Final Standings' : 'Standings'}</p>
       <p class="pv-sub">${esc(sdate)} · doubles · first to 35</p></div>
