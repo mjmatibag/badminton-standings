@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-12-01.1">
+<meta name="build" content="2026-12-01.2">
 <title>Badminton Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -338,6 +338,7 @@ let fbOK = false;
 function renderFrom(snap){
   const d = fromSnapshot(snap);
   if (d){ lastUpdated = null; loaded = true; render(d); }
+  else render(null);   // empty cloud (nothing imported yet) — show the empty message
 }
 function tryFirebase(){
   if (typeof firebase === 'undefined') return;
