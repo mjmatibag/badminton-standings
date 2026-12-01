@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-12-01.2">
+<meta name="build" content="2026-12-01.5">
 <title>Badminton Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -335,6 +335,10 @@ function fromSnapshot(d){
 }
 
 let fbOK = false;
+// Open-host model: each host has their own public slot. ?h=<uid> picks the
+// host; the default is Mark's account so links shared before this change
+// keep working unchanged.
+const HKEY = ((new URLSearchParams(location.search).get('h') || '').replace(/[^A-Za-z0-9_-]/g, '')) || 'ST22wl9UzuaRV4HGVVHFHHp9vGl1';
 function renderFrom(snap){
   const d = fromSnapshot(snap);
   if (d){ lastUpdated = null; loaded = true; render(d); }
@@ -344,7 +348,7 @@ function tryFirebase(){
   if (typeof firebase === 'undefined') return;
   try{
     firebase.initializeApp(FB_CONFIG);
-    const ref = firebase.database().ref('public');
+    const ref = firebase.database().ref('public/' + HKEY);
     ref.on('value', s => { fbOK = true; renderFrom(s.val()); }, () => { if (!fbOK) jsonStart(); });
   }catch(e){ jsonStart(); }
 }

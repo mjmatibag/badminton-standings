@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.3">
+<meta name="build" content="2026-12-01.4">
 <title>Badminton Queue</title>
 <style>
 /* Layout: single-column scorekeeper app; scoreboard hero card, chip lists, dense table */
@@ -266,7 +266,7 @@ const FB_CONFIG = {
 };
 const FB_ON = (typeof firebase !== 'undefined') &&
   (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
-let fbDb = null, fbReady = false, fbFailed = false, fbPushTimer = null, fbGateShown = false;
+let fbDb = null, fbReady = false, fbFailed = false, fbPushTimer = null, fbGateShown = false, fbUid = '';
 function lsGet(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast('Could not save (storage blocked)'); } }
 
@@ -966,13 +966,13 @@ function fbPush(){
       archive: (archive || []).map(pubSession),
       ts
     };
-    fbDb.ref().update({ host: full, public: pub })
+    fbDb.ref().update({ ['hosts/' + fbUid]: full, ['public/' + fbUid]: pub })
       .then(() => { fbFailed = false; })
       .catch(() => { fbFailed = true; toast('Cloud sync failed — will retry when back online'); });
   }catch(e){ fbFailed = true; }
 }
 function fbLoad(){
-  return fbDb.ref('host').once('value').then(snap => {
+  return fbDb.ref('hosts/' + fbUid).once('value').then(snap => {
     const d = snap.val();
     if (d && Array.isArray(d.players) && d.session){
       players = d.players;
@@ -1045,7 +1045,11 @@ function fbInit(){
   fbDb.ref('.info/connected').on('value', s => { if (s.val() === true && fbReady && fbFailed) fbPush(); });
   auth.onAuthStateChanged(u => {
     if (!u){ fbGate('signin'); return; }
-    fbDb.ref('host/ts').once('value').then(() => {
+    // Open-host model: every signed-in Google account gets its OWN data slot
+    // (hosts/<uid> + public/<uid>) — separate hosts never see each other's
+    // players, sessions, or finance. The old single /host slot is legacy.
+    fbUid = u.uid;
+    fbDb.ref('hosts/' + fbUid + '/ts').once('value').then(() => {
       fbGateShown = false;
       fbGate('hide');
       fbReady = true;
@@ -1637,8 +1641,8 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app v45 · synced to Firebase' : 'Offline app v45 · data saved in this browser'}</span>
-      <span class="row"><a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>
+      <span>${FB_ON ? 'Cloud app v46 · synced to Firebase' : 'Offline app v46 · data saved in this browser'}</span>
+      <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       <button class="btn ghost sm" data-act="toggleAutoExp">Auto-export: ${autoExport?'On':'Off'}</button>
       <button class="btn ghost sm" data-act="exportData">Export</button>
       <button class="btn ghost sm" data-act="ghSync">☁ Sync: ${ghTok()?'On':'Off'}</button>${ghTok()?'<button class="btn ghost sm" data-act="ghEdit" title="Change or remove the GitHub token">✎</button>':''}${('showDirectoryPicker' in window) ? `<button class="btn ghost sm" data-act="saveDir" title="Choose where exports are saved">📁 ${saveDir ? esc(saveDir.name) : 'Set folder'}</button>` : ''}
@@ -1736,6 +1740,12 @@ function runAct(btn){
   else if (a==='saveDir') chooseSaveFolder();
   else if (a==='rsortDir'){ rosterDir = (((rosterDir || (rosterSort==='level'?'desc':'asc')) === 'desc') ? 'asc' : 'desc'); lsSet('bq_rdir', rosterDir); render(); }
   else if (a==='toggleAutoExp'){ autoExport = !autoExport; lsSet('bq_autoexp', autoExport); render(); }
+  else if (a==='copyView' && FB_ON){
+    const url = location.origin + '/view/?h=' + fbUid;
+    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => toast('Spectator link copied — anyone can open it, no sign-in'))
+      .catch(() => { prompt('Spectator link:', url); });
+  }
 }
 app.addEventListener('submit', e => {
   if (e.target.id === 'addForm'){ e.preventDefault(); addPlayer(); }
