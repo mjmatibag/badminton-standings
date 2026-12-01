@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.15">
+<meta name="build" content="2026-12-01.16">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -40,6 +40,9 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
+/* pages of different lengths toggle the scrollbar — reserve its gutter so
+   the centered content (and the tab bar) never shifts sideways between tabs */
+html{scrollbar-gutter:stable}
 body{
   background:var(--bg); color:var(--fg); font:15px/1.5 var(--font-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));
@@ -324,6 +327,7 @@ function normalize(s){
   if (!Array.isArray(s.checkouts)) s.checkouts = [];
   if (!s.startTime) s.startTime = '';
   if (typeof s.qm !== 'string') s.qm = '';   // queue master for the session
+  if (typeof s.venue !== 'string') s.venue = '';   // named venue for the session
   if (!s.finance) s.finance = { split:'pergame', rate:0, hours:0, courts:0, shuttlePrice:0, shuttleCount:0, perGame:0, paid:{} };
   if (!s.finance.paid) s.finance.paid = {};
   if (s.active){
@@ -344,7 +348,7 @@ function normalize(s){
 }
 function freshSession(){
   return { started: Date.now(), ended:false, champions:[], matches:[], courts:[], staged:[],
-           checkinEnabled:false, startTime:'', checkins:{}, exclusions:[], checkouts:[], qm:'',
+           checkinEnabled:false, startTime:'', checkins:{}, exclusions:[], checkouts:[], qm:'', venue:'',
            finance:{ split:'pergame', rate:0, hours:0, courts:0, shuttlePrice:0, shuttleCount:0, perGame:0, paid:{} } };
 }
 function toast(msg){
@@ -558,6 +562,60 @@ function uploadQr(file){
     img.src = rd.result;
   };
   rd.readAsDataURL(file);
+}
+
+/* ---------- venues: named places, each keeping its own court list ----------
+ * Like qmList, the venue list and each venue's courts are host-scoped (cloud
+ * `hosts/<uid>/venues` + `venueCourts`, localStorage mirror offline). The
+ * session's courts are rebuilt from the selected venue's saved numbers, and
+ * any add/remove/rename syncs back into that venue's list. */
+let venues = lsGet('bq_venues', []);
+if (!Array.isArray(venues)) venues = [];
+let venueCourts = lsGet('bq_venuecourts', {});
+if (!venueCourts || typeof venueCourts !== 'object' || Array.isArray(venueCourts)) venueCourts = {};
+function saveVenues(){
+  lsSet('bq_venues', venues);
+  lsSet('bq_venuecourts', venueCourts);
+  if (FB_ON && fbReady && fbUid){
+    fbDb.ref('hosts/' + fbUid + '/venues').set(venues)
+      .catch(() => toast('Could not save venues to the cloud'));
+    fbDb.ref('hosts/' + fbUid + '/venueCourts').set(venueCourts)
+      .catch(() => toast('Could not save venue courts to the cloud'));
+  }
+}
+function syncVenueCourts(){
+  const v = session.venue;
+  if (!v || !venues.includes(v)) return;
+  venueCourts[v] = session.courts.map(c => c.num).sort((a,b) => a - b);
+  saveVenues();
+}
+function setVenue(name){
+  if (name === session.venue) return;
+  if (session.courts.some(c => c.match)) return toast('Finish or cancel the running court games before switching venue');
+  session.venue = name || '';
+  session.courts = (venueCourts[session.venue] || []).map(num => ({ id:uid(), num, match:null }));
+  persist(); render();
+  toast(session.venue ? 'Venue: ' + session.venue : 'Venue cleared — courts are session-only again');
+}
+function addVenue(){
+  const name = (prompt('Name the venue (e.g. "SM North court 4F"):') || '').trim();
+  if (!name) return;
+  if (name.length > 40) return toast('Name too long (40 characters max)');
+  if (venues.some(v => v.toLowerCase() === name.toLowerCase())) return toast('"' + name + '" is already a venue');
+  venues.push(name);
+  venueCourts[name] = session.courts.map(c => c.num).sort((a,b) => a - b);
+  session.venue = name;
+  saveVenues(); persist(); render();
+  toast('Venue added: ' + name + ' — its courts are saved from now on');
+}
+function removeVenue(){
+  const v = session.venue;
+  if (!v) return;
+  venues = venues.filter(x => x !== v);
+  delete venueCourts[v];
+  session.venue = '';
+  saveVenues(); persist(); render();
+  toast('Removed ' + v + ' — its courts stay in this session until you restart');
 }
 
 /* ---------- all-time statistics ----------
@@ -834,12 +892,14 @@ function delCourt(cid){
   const c = session.courts.find(x => x.id === cid); if (!c) return;
   if (c.match) return toast('Finish or cancel the game first');
   session.courts = session.courts.filter(x => x.id !== cid);
+  syncVenueCourts();
   persist(); render(); scheduleLivePush();
   toast('Court ' + c.num + ' removed');
 }
 function addCourt(){
   const num = session.courts.reduce((m,c) => Math.max(m, c.num || 0), 0) + 1;
   session.courts.push({ id:uid(), num, match:null });
+  syncVenueCourts();
   persist(); render(); scheduleLivePush();
   toast('Court ' + num + ' added');
 }
@@ -850,7 +910,7 @@ function renCourt(cid){
   const n = parseInt(v, 10);
   if (isNaN(n) || n < 1 || n > 99) return toast('Court number must be between 1 and 99');
   if (session.courts.some(x => x.id !== cid && x.num === n)) return toast('Court ' + n + ' already exists');
-  c.num = n; persist(); render(); scheduleLivePush();
+  c.num = n; syncVenueCourts(); persist(); render(); scheduleLivePush();
 }
 function excludePlayer(pid, dur){
   if (!pid || !byId(pid)) return;
@@ -901,9 +961,12 @@ function undo(){
 }
 function restartSession(){
   // an ended-then-restarted session must not double-count its titles/podiums
-  const wasEnded = session.ended, champs = session.champions;
+  const wasEnded = session.ended, champs = session.champions, venue = session.venue;
   session = freshSession();
   session.started = Date.now();
+  session.venue = venue;
+  // the venue's saved courts come back with the session
+  session.courts = (venueCourts[venue] || []).map(num => ({ id:uid(), num, match:null }));
   if (wasEnded){ statsRemoveEndTitles(stats.base, champs); persistStats(); }
   sel = []; selTeam = {}; openMenu = null;
   armed = null; persist(); render();
@@ -1190,6 +1253,21 @@ function fbLoad(){
         fbDb.ref('hosts/' + fbUid + '/stats').set(stats).catch(() => {});
       }
       lsSet('bq_stats_v1', stats);
+      // venues + their court lists: same pattern — cloud wins, local recovers
+      if (Array.isArray(d.venues)){
+        venues = d.venues;
+        venueCourts = (d.venueCourts && typeof d.venueCourts === 'object' && !Array.isArray(d.venueCourts)) ? d.venueCourts : {};
+      } else {
+        const lv = lsGet('bq_venues', null), lvc = lsGet('bq_venuecourts', null);
+        if (Array.isArray(lv)){
+          venues = lv;
+          if (lvc && typeof lvc === 'object' && !Array.isArray(lvc)) venueCourts = lvc;
+          fbDb.ref('hosts/' + fbUid + '/venues').set(venues).catch(() => {});
+          fbDb.ref('hosts/' + fbUid + '/venueCourts').set(venueCourts).catch(() => {});
+        }
+      }
+      lsSet('bq_venues', venues);
+      lsSet('bq_venuecourts', venueCourts);
       normalizePlayers();
       sel = []; selTeam = {}; openMenu = null; editId = null;
       persist(); render();
@@ -1715,9 +1793,22 @@ function availCount(){
 }
 
 function renderCourtsPage(){
+  const venueCard = `<div class="card"><h2>Venue</h2>
+    <div class="row">
+      <select id="venueSelect" style="flex:1;min-width:0;padding:8px 10px;font-size:.9rem">
+        <option value=""${session.venue === '' ? ' selected' : ''}>No venue (session-only courts)</option>
+        ${venues.map(v => `<option value="${esc(v)}"${session.venue === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}
+      </select>
+      <button class="btn ghost sm" data-act="venueAdd" title="Add a venue">✚ Add</button>
+      ${session.venue ? `<button class="btn ghost sm" data-arm data-act="venueDel" data-warn="Delete ${esc(session.venue)}?">✕</button>` : ''}
+    </div>
+    <p class="sm muted" style="margin:8px 0 0">${session.venue
+      ? 'Courts are saved for ' + esc(session.venue) + ' — add, remove or rename them and the venue remembers.'
+      : 'Pick or add a venue and its court list is saved — new sessions at the same venue start with the same courts.'}</p></div>`;
   return `${tabBar()}<div class="head"><h1>🏟 Courts</h1>
-    <button class="btn good sm" data-act="addCourt">✚ Add court</button></div>
-    <p class="muted sm" style="margin:0 0 4px">Courts you add here are the only ones staged matches can start on.</p>` +
+    <button class="btn good sm" data-act="addCourt">✚ Add court</button></div>` +
+    venueCard +
+    `<p class="muted sm" style="margin:0 0 4px">Courts you add here are the only ones staged matches can start on.</p>` +
     (session.courts.length ? renderCourts() + renderFoot()
       : `<div class="card"><p class="muted" style="margin:0">No courts yet — tap “✚ Add court” to add the first one.</p></div>` + renderFoot());
 }
@@ -1975,7 +2066,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.53 · synced to Firebase' : 'Offline app 1.53 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.54 · synced to Firebase' : 'Offline app 1.54 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
@@ -2085,6 +2176,8 @@ function runAct(btn){
   else if (a==='toggleAutoExp'){ autoExport = !autoExport; lsSet('bq_autoexp', autoExport); render(); }
   else if (a==='qmAdd'){ addQm(); }
   else if (a==='qmRemove'){ qmRemove(parseInt(btn.dataset.id, 10)); }
+  else if (a==='venueAdd'){ addVenue(); }
+  else if (a==='venueDel'){ removeVenue(); }
   else if (a==='copyView' && FB_ON){
     const url = spectatorUrl();
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject())
@@ -2108,6 +2201,7 @@ app.addEventListener('change', e => {
   }
   if (e.target.id === 'finSplit'){ session.finance.split = e.target.value; persist(); render(); }
   if (e.target.id === 'qmSelect'){ setQm(e.target.value); }
+  if (e.target.id === 'venueSelect'){ setVenue(e.target.value); }
   if (e.target.id === 'qmQr' && e.target.files[0]){ uploadQr(e.target.files[0]); e.target.value = ''; }
 });
 
