@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.1">
+<meta name="build" content="2026-12-01.3">
 <title>Badminton Queue</title>
 <style>
 /* Layout: single-column scorekeeper app; scoreboard hero card, chip lists, dense table */
@@ -1136,7 +1136,13 @@ function renderArrivals(){
 }
 
 function renderBench(){
-  session.exclusions = (session.exclusions || []).filter(e => e.until === 'session' || e.until > Date.now());
+  // Self-healing: entries pointing at players that no longer exist (removed
+  // before soft-delete, or stale ids) would render as "?" forever — purge
+  // them from the session state. Deleted players are bench-invisible too.
+  const known = id => { const p = byId(id); return !!(p && !p.deleted); };
+  session.checkouts = (session.checkouts || []).filter(known);
+  session.exclusions = (session.exclusions || []).filter(e =>
+    (e.until === 'session' || e.until > Date.now()) && known(e.pid));
   const excl = session.exclusions;
   const outList = session.checkouts || [];
   if (!excl.length && !outList.length) return '';
@@ -1631,7 +1637,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app v44 · synced to Firebase' : 'Offline app v44 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app v45 · synced to Firebase' : 'Offline app v45 · data saved in this browser'}</span>
       <span class="row"><a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>
       <button class="btn ghost sm" data-act="toggleAutoExp">Auto-export: ${autoExport?'On':'Off'}</button>
       <button class="btn ghost sm" data-act="exportData">Export</button>
