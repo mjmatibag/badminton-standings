@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-12-01.5">
+<meta name="build" content="2026-12-01.6">
 <title>Badminton Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -122,6 +122,14 @@ td.nm{white-space:normal;min-width:0}
 .empty{padding:34px 18px;text-align:center}
 .empty .ico{font-size:2.4rem}
 .empty p{max-width:40ch;margin:10px auto 0}
+/* phone: the 7-column nowrap table cannot fit 390px — hide the two
+ * least-critical columns so the page never overflows horizontally
+ * (Buchholz/Games stay visible on tablet/PC and in the app itself) */
+@media(max-width:600px){
+  .colB,.colG{display:none}
+  th,td{padding:8px}
+  table{font-size:.92rem}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -150,15 +158,15 @@ function tableHTML(rows, ended){
   const rowNum = new Map(rows.map((r, i) => [r, i + 1]));
   const shown = ended ? rows.filter(r => r.games === 0 || rowNum.get(r) > 3) : rows;
   return `<div class="tbl"><table>
-    <tr><th>#</th><th class="nm">Player</th><th>W–L</th><th>Win%</th><th>Point diff</th><th>Buchholz</th><th>Games</th></tr>
+    <tr><th>#</th><th class="nm">Player</th><th>W–L</th><th>Win%</th><th>Point diff</th><th class="colB">Buchholz</th><th class="colG">Games</th></tr>
     ${shown.map(r => `<tr>
       <td>${r.games > 0 ? rowNum.get(r) : '·'}</td>
       <td class="nm">${esc(r.name)}</td>
       <td>${r.wins}–${r.losses}</td>
       <td>${r.games ? Math.round(r.winRate*100)+'%' : '—'}</td>
       <td class="${r.pd>0?'pos':r.pd<0?'neg':''}">${r.pd>0?'+':''}${r.pd}</td>
-      <td>${r.games ? r.buchholz : '—'}</td>
-      <td>${r.games}</td></tr>`).join('')}
+      <td class="colB">${r.games ? r.buchholz : '—'}</td>
+      <td class="colG">${r.games}</td></tr>`).join('')}
   </table></div>`;
 }
 
