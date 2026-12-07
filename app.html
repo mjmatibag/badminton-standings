@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-01.16">
+<meta name="build" content="2026-12-08.1">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -198,6 +198,28 @@ td.nm,th.nm{white-space:normal;min-width:0}
 /* roster chips: two-row layout so name, badges and timers never overlap */
 .chipgrid .chip{flex-wrap:wrap;row-gap:3px}
 .chip .statline{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;min-width:0}
+/* phones: tighter side gutters so content uses the full width, the name
+   input gets its own full-width row, and long names wrap instead of
+   overlapping the chip buttons */
+@media (max-width:600px){
+  body{
+    padding-left:max(8px,env(safe-area-inset-left,0px));
+    padding-right:max(8px,env(safe-area-inset-right,0px));
+    padding-block:10px 56px;
+  }
+  .card{padding:12px;margin:10px 0;border-radius:12px}
+  .row{gap:6px}
+  #addForm{flex-wrap:wrap}
+  #addForm input{flex:1 1 100%;font-size:1rem;padding:12px}
+  #addForm select{flex:1 1 auto}
+  .editrow input{flex:1 1 100%;font-size:1rem}
+  .chipgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .chipgrid .chip .pnm{overflow-wrap:anywhere}
+  .chip .x,.chip .ab,.chip .more,.chip .statline{flex-shrink:0}
+  .vs .names,.sb-names{overflow-wrap:anywhere}
+  .tbl{margin:0 -2px;padding:0 2px}
+}
+.bench-sub .sub-hint{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 .staged{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
 .qnum{font-size:.68rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .qteams{font-weight:600;font-size:.9rem;min-width:0}
@@ -537,17 +559,29 @@ function uploadQr(file){
   rd.onload = () => {
     const img = new Image();
     img.onload = () => {
-      // downscale into the localStorage budget (a QR photo scans fine at 640px)
-      const max = 640;
-      const sc = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(img.width * sc));
-      c.height = Math.max(1, Math.round(img.height * sc));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      let url;
-      try { url = c.toDataURL('image/jpeg', 0.85); } catch(e){ url = rd.result; }
-      qrCodes[session.qm] = url;
-      lsSet('bq_qr_codes', qrCodes);
+      // HD upload: keep as close to the original resolution as the storage
+      // budget allows — 1600px keeps a phone photo of a GCash QR crisp and
+      // scannable; fall back progressively if localStorage runs out.
+      const sizes = [[1600,.92],[1024,.85],[640,.8]];
+      let url = null, stored = false;
+      for (const [max,q] of sizes){
+        try {
+          const sc = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * sc));
+          c.height = Math.max(1, Math.round(img.height * sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const cand = c.toDataURL('image/jpeg', q);
+          const next = Object.assign({}, qrCodes, { [session.qm]: cand });
+          localStorage.setItem('bq_qr_codes', JSON.stringify(next));
+          qrCodes = next; url = cand; stored = true;
+          break;
+        } catch(e){ /* quota — try the next smaller size */ }
+      }
+      if (!stored){
+        toast('Storage is full — could not save the QR. Delete an old QR first.');
+        return;
+      }
       // GCash QRs are finance data — save to the host's own private cloud
       // slot so they follow the host across devices (localStorage is just
       // the offline mirror).
@@ -748,7 +782,7 @@ const editBtn = p => `<button class="pmi" data-act="menuEdit" data-id="${p.id}">
 function chipMenu(p, onCourt, queued, out, excl, arrived){
   if (onCourt || queued){
     return `<div class="pmenu" data-act="noop"><div class="pm-note">${onCourt
-      ? 'On court — finish the game first' : 'Staged — unstage this match first'}</div>${editBtn(p)}</div>`;
+      ? 'On court — tap the chip to queue them next' : 'Staged — unstage this match first'}</div>${editBtn(p)}</div>`;
   }
   if (out) return `<div class="pmenu" data-act="noop">
     ${editBtn(p)}
@@ -770,7 +804,9 @@ function chipMenu(p, onCourt, queued, out, excl, arrived){
 }
 function rosterTap(id){
   const p = byId(id); if (!p) return;
-  if (activeIds().includes(id)) return toast(p.name + ' is on court — finish that game first');
+  // on-court players CAN be selected — they go into an upcoming queue and
+  // their staged match starts once their current game is finished
+  if (activeIds().includes(id)) return toggleSel(id);
   if (stagedIds().includes(id)) return toast(p.name + ' is already in an upcoming match');
   if (isOut(id)) return toast(p.name + ' checked out — return them from the Bench card');
   const e = activeExcl(id);
@@ -828,6 +864,10 @@ function startStaged(sid){
   const court = session.courts.find(c => c.id === choice);
   if (!court) return toast('Pick a free court — add courts in the 🏟 Courts tab');
   if (court.match) return toast('Court ' + court.num + ' has a game in progress — finish or cancel it first');
+  // a queued match may include players still on court — they can't start a
+  // second game until their current one is finished
+  const busy = [...st.a, ...st.b].find(q => activeIds().includes(q.id));
+  if (busy) return toast(busy.name + ' is still on court — finish that game first');
   court.match = { a:st.a, b:st.b, scoreA:0, scoreB:0, started:Date.now() };
   session.staged = session.staged.filter(x => x.id !== sid);
   persist(); render();
@@ -1927,7 +1967,9 @@ function renderRoster(){
     const out = isOut(p.id);
     const excl = activeExcl(p.id);
     const arrived = isChecked(p.id);
-    let state = onCourt ? '· on court' : queued ? '· in queue #' + qIdx[p.id] : out ? '· checked out'
+    let state = onCourt && queued ? '· on court · in queue #' + qIdx[p.id]
+              : onCourt ? '· on court'
+              : queued ? '· in queue #' + qIdx[p.id] : out ? '· checked out'
               : excl ? '· excluded' : !arrived ? '· not checked in' : '';
     const idle = idleSince(p.id, lastEnd);
     const idleBase = Date.now() - idle;   // the moment idle began — the tick needs a timestamp, not a duration
@@ -1968,7 +2010,12 @@ function renderRoster(){
   const isRest = p => { const e = activeExcl(p.id); return !!(e && e.until === 'session'); };
   const resting = shown.filter(isRest);
   const main = shown.filter(p => !isRest(p));
-  const chips = main.map(chipFor).join('');
+  // players currently in a game get their own section below the main grid —
+  // they can still be selected there and placed in an upcoming queue
+  const onCourtList = main.filter(p => onCourtSet.has(p.id));
+  const availList = main.filter(p => !onCourtSet.has(p.id));
+  const chips = availList.map(chipFor).join('');
+  const onCourtChips = onCourtList.map(chipFor).join('');
   const restChips = resting.map(chipFor).join('');
   const filters = [['all','All'],['beginner','🌱 Beginner'],['intermediate','🔥 Intermediate'],['advanced','⚡ Advanced']];
   const denom = activePlayers().filter(p => !isRest(p) && (lvlFilter === 'all' || (p.level || '').startsWith(lvlFilter))).length;
@@ -1991,9 +2038,12 @@ function renderRoster(){
       <select id="pl">${LEVELS.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
       <button class="btn" type="submit">Add</button>
     </form>
-    ${main.length ? `<div class="chipgrid">${chips}</div>`
-      : (activePlayers().length ? '<p class="muted sm" style="margin:10px 0 0">No active players match this filter.</p>'
-        : '<p class="muted sm" style="margin:10px 0 0">Add your first players above.</p>')}
+    ${availList.length ? `<div class="chipgrid">${chips}</div>`
+      : (main.length ? '<p class="muted sm" style="margin:10px 0 0">Everyone matching this filter is on court — tap a player in the section below to queue them next.</p>'
+        : (activePlayers().length ? '<p class="muted sm" style="margin:10px 0 0">No active players match this filter.</p>'
+          : '<p class="muted sm" style="margin:10px 0 0">Add your first players above.</p>'))}
+    ${onCourtList.length ? `<div class="bench-sub" style="margin-top:14px">🎾 On court — ${onCourtList.length} player${onCourtList.length===1?'':'s'} <span class="sub-hint">· tap to add them to the queue</span></div>
+      <div class="chipgrid">${onCourtChips}</div>` : ''}
     ${resting.length ? `<div class="bench-sub" style="margin-top:14px">⛔ Rest of session — ${resting.length} player${resting.length===1?'':'s'}</div>
       <div class="chipgrid">${restChips}</div>` : ''}</div>`;
 }
@@ -2066,7 +2116,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.54 · synced to Firebase' : 'Offline app 1.54 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.55 · synced to Firebase' : 'Offline app 1.55 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
