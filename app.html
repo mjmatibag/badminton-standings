@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-14.5">
+<meta name="build" content="2026-12-14.6">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -735,6 +735,22 @@ function seedStats(){
   if (session.ended) statsApplyEndTitles(st.base, session.champions || []);
   return st;
 }
+// Re-seed after the archive changed underneath a valid stats object — an
+// Import replaces archive/session but stats.base only folds what the archive
+// held at seed time, so imported sessions never accumulated. Keeps log
+// matches not covered by any session (e.g. a restarted session's games) and
+// the original seed date.
+function reseedStats(){
+  const st = seedStats();
+  if (validStats(stats)){
+    st.seedTs = stats.seedTs;
+    const covered = new Set([...(archive || []), session]
+      .flatMap(s => ((s && s.matches) || []).map(m => m.id)));
+    st.log = st.log.concat((stats.log || []).filter(m => m && m.id && !covered.has(m.id)));
+  }
+  stats = st;
+  persistStats();
+}
 function persistStats(){
   lsSet('bq_stats_v1', stats);
   if (FB_ON && fbReady && fbUid){
@@ -1212,7 +1228,11 @@ function importData(file){
       if (!Array.isArray(d.players) || !d.session) throw new Error('bad file');
       players = d.players; session = normalize(d.session); archive = Array.isArray(d.archive) ? d.archive : [];
       normalizePlayers();
-      sel = []; selTeam = {}; persist(); render(); toast('Data imported');
+      sel = []; selTeam = {}; openMenu = null; editId = null;
+      persist(); render();
+      reseedStats();   // the archive just changed — fold it into the all-time stats
+      render();
+      toast('Data imported');
     }catch(e){ toast('That file is not a Badminton Queue export'); }
   };
   r.readAsText(file);
@@ -2139,7 +2159,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.60 · synced to Firebase' : 'Offline app 1.60 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.61 · synced to Firebase' : 'Offline app 1.61 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
