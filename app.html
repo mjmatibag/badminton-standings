@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-14.4">
+<meta name="build" content="2026-12-14.5">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -740,6 +740,8 @@ function persistStats(){
   if (FB_ON && fbReady && fbUid){
     fbDb.ref('hosts/' + fbUid + '/stats').set(stats)
       .catch(() => toast('Could not save stats to the cloud'));
+    // spectator copy — the 📈 Stats tab on the viewer page reads public/<uid>/stats
+    fbDb.ref('public/' + fbUid + '/stats').set(stats).catch(() => {});
   }
 }
 // fold the log over a copy of base → current all-time numbers
@@ -1246,6 +1248,7 @@ function fbPush(){
       players: pubPlayers(),
       session: pubSession(session),
       archive: (archive || []).map(pubSession),
+      stats,   // spectator copy of the all-time stats (no finance — stats never contain any)
       ts
     };
     // Subpath update — writing the whole slot object would clobber sibling
@@ -2136,7 +2139,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.59 · synced to Firebase' : 'Offline app 1.59 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.60 · synced to Firebase' : 'Offline app 1.60 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
