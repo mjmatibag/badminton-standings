@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-14.1">
+<meta name="build" content="2026-12-14.2">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -2009,20 +2009,28 @@ function renderRoster(){
       </span>
       </span>`;
   };
-  // players resting for the whole session are listed separately —
-  // only active players stay in the main grid and the count
-  const isRest = p => { const e = activeExcl(p.id); return !!(e && e.until === 'session'); };
-  const resting = shown.filter(isRest);
-  const main = shown.filter(p => !isRest(p));
-  // players currently in a game get their own section below the main grid —
-  // they can still be selected there and placed in an upcoming queue
+  // Sections, so only genuinely selectable players sit in the main grid:
+  //   Available (checked in, idle) · ⏭ In queue · 🎾 On court ·
+  //   ⏳ Waiting for check-in · ⛔ Resting (any active exclusion)
+  // Queued/on-court/check-in state no longer relies on chip tags alone.
+  const exclActive = p => !!activeExcl(p.id);
+  const resting = shown.filter(exclActive);   // timed + rest-of-session exclusions
+  const main = shown.filter(p => !exclActive(p));
   const onCourtList = main.filter(p => onCourtSet.has(p.id));
-  const availList = main.filter(p => !onCourtSet.has(p.id));
+  const queuedList = main.filter(p => !onCourtSet.has(p.id) && stagedSet.has(p.id));
+  const waitingList = session.checkinEnabled
+    ? main.filter(p => !onCourtSet.has(p.id) && !stagedSet.has(p.id) && !isChecked(p.id) && !isOut(p.id))
+    : [];
+  const availList = main.filter(p => !onCourtSet.has(p.id) && !stagedSet.has(p.id)
+    && isChecked(p.id) && !isOut(p.id));
   const chips = availList.map(chipFor).join('');
   const onCourtChips = onCourtList.map(chipFor).join('');
+  const queuedChips = queuedList.map(chipFor).join('');
+  const waitingChips = waitingList.map(chipFor).join('');
   const restChips = resting.map(chipFor).join('');
   const filters = [['all','All'],['beginner','🌱 Beginner'],['intermediate','🔥 Intermediate'],['advanced','⚡ Advanced']];
-  const denom = activePlayers().filter(p => !isRest(p) && (lvlFilter === 'all' || (p.level || '').startsWith(lvlFilter))).length;
+  const denom = activePlayers().filter(p => !exclActive(p) && (lvlFilter === 'all' || (p.level || '').startsWith(lvlFilter))).length;
+  const plural = n => n===1?'':'s';
   return `<div class="card"><h2>Players <span class="count">${main.length}/${denom}</span></h2>
     <div class="row" style="margin:0 0 10px">
       <div class="chips" style="margin:0">${filters.map(([k,label]) =>
@@ -2043,12 +2051,16 @@ function renderRoster(){
       <button class="btn" type="submit">Add</button>
     </form>
     ${availList.length ? `<div class="chipgrid">${chips}</div>`
-      : (main.length ? '<p class="muted sm" style="margin:10px 0 0">Everyone matching this filter is on court — tap a player in the section below to queue them next.</p>'
+      : (main.length ? '<p class="muted sm" style="margin:10px 0 0">No one available right now — players are on court, in the queue, or waiting to check in below.</p>'
         : (activePlayers().length ? '<p class="muted sm" style="margin:10px 0 0">No active players match this filter.</p>'
           : '<p class="muted sm" style="margin:10px 0 0">Add your first players above.</p>'))}
-    ${onCourtList.length ? `<div class="bench-sub" style="margin-top:14px">🎾 On court — ${onCourtList.length} player${onCourtList.length===1?'':'s'} <span class="sub-hint">· tap to add them to the queue</span></div>
+    ${queuedList.length ? `<div class="bench-sub" style="margin-top:14px">⏭ In queue — ${queuedList.length} player${plural(queuedList.length)} <span class="sub-hint">· start them from the Upcoming card</span></div>
+      <div class="chipgrid">${queuedChips}</div>` : ''}
+    ${onCourtList.length ? `<div class="bench-sub" style="margin-top:14px">🎾 On court — ${onCourtList.length} player${plural(onCourtList.length)} <span class="sub-hint">· tap to add them to the queue</span></div>
       <div class="chipgrid">${onCourtChips}</div>` : ''}
-    ${resting.length ? `<div class="bench-sub" style="margin-top:14px">⛔ Rest of session — ${resting.length} player${resting.length===1?'':'s'}</div>
+    ${waitingList.length ? `<div class="bench-sub" style="margin-top:14px">⏳ Waiting for check-in — ${waitingList.length} player${plural(waitingList.length)} <span class="sub-hint">· tap ✓ or the Check-in card</span></div>
+      <div class="chipgrid">${waitingChips}</div>` : ''}
+    ${resting.length ? `<div class="bench-sub" style="margin-top:14px">⛔ Resting — ${resting.length} player${plural(resting.length)}</div>
       <div class="chipgrid">${restChips}</div>` : ''}</div>`;
 }
 
@@ -2120,7 +2132,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.56 · synced to Firebase' : 'Offline app 1.56 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.57 · synced to Firebase' : 'Offline app 1.57 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
