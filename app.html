@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-14.3">
+<meta name="build" content="2026-12-14.4">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -180,6 +180,10 @@ td.nm,th.nm{white-space:normal;min-width:0}
 .chipgrid .chip .pnm{white-space:normal;flex:1;min-width:0}
 .pnm.idle10{color:var(--warn);text-shadow:0 0 8px color-mix(in srgb, var(--warn) 55%, transparent)}
 .pnm.idle20{color:var(--bad);text-shadow:0 0 8px color-mix(in srgb, var(--bad) 60%, transparent)}
+/* queued names: blue — placed AFTER the idle rules so blue survives the 1s tick
+   re-adding idle10/20, and a dedicated class (NOT .staged, which is the
+   Upcoming card's box style and would draw a rounded border around the name) */
+.pnm.inq{color:var(--qblue)}
 .lvl.idleb{font-size:.62rem}
 .fchip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
   border-radius:99px;padding:5px 12px;font:600 .78rem var(--font-body);cursor:pointer}
@@ -1980,7 +1984,7 @@ function renderRoster(){
     const showIdle = !onCourt && arrived && !out && !excl;
     const mins = idle / 60000;
     const glow = (showIdle && !queued) ? (mins >= 20 ? ' idle20' : mins >= 10 ? ' idle10' : '') : '';
-    const stateCls = onCourt ? ' playing' : queued ? ' staged' : '';   // queued names turn blue (same tint as the Upcoming card)
+    const stateCls = onCourt ? ' playing' : queued ? ' inq' : '';   // queued names turn blue (same tint as the Upcoming card)
     const ab = arrivalBadge(p.id);
     const quickIO = (!onCourt && !queued && !out && !excl && session.checkinEnabled)
       ? (arrived
@@ -2132,7 +2136,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.58 · synced to Firebase' : 'Offline app 1.58 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.59 · synced to Firebase' : 'Offline app 1.59 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
@@ -2294,7 +2298,7 @@ setInterval(() => {
     const badge = el.querySelector('.idleb');
     if (badge) badge.textContent = '⏱ ' + fmtIdle(dt);
     const name = el.querySelector('.pnm');
-    if (name){
+    if (name && !name.classList.contains('inq')){   // queued names stay blue — no idle glow
       const mins = dt / 60000;
       name.classList.toggle('idle20', mins >= 20);
       name.classList.toggle('idle10', mins >= 10 && mins < 20);
