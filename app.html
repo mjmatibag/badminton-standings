@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="build" content="2026-12-08.1">
+<meta name="build" content="2026-12-14.1">
 <title>Palowers</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -343,6 +343,10 @@ function uid(){ return 'x' + Math.random().toString(36).slice(2,10); }
 function normalize(s){
   if (!Array.isArray(s.courts)) s.courts = [];
   if (!Array.isArray(s.staged)) s.staged = [];
+  // RTDB strips empty arrays/objects — a fresh session (no matches yet) reads
+  // back from the cloud with NO matches key, which crashed computeStandings
+  if (!Array.isArray(s.matches)) s.matches = [];
+  if (!Array.isArray(s.champions)) s.champions = [];
   if (typeof s.checkinEnabled !== 'boolean') s.checkinEnabled = false;
   if (!s.checkins) s.checkins = {};
   if (!Array.isArray(s.exclusions)) s.exclusions = [];
@@ -2116,7 +2120,7 @@ function saveMatchEdit(){
 function renderFoot(){
   return `<div class="foot sm muted">
     <div class="row between">
-      <span>${FB_ON ? 'Cloud app 1.55 · synced to Firebase' : 'Offline app 1.55 · data saved in this browser'}</span>
+      <span>${FB_ON ? 'Cloud app 1.56 · synced to Firebase' : 'Offline app 1.56 · data saved in this browser'}</span>
       <span class="row">${FB_ON ? `<button class="btn ghost sm" data-act="copyView" title="Copy the link spectators use to watch this session live">🔗 Spectator link</button>` : `<a class="btn ghost sm" href="${SHARE_URL}" target="_blank" rel="noopener">🌐 Shareable standings ↗</a>`}
       ${FB_ON ? '' : `<button class="btn ghost sm" data-act="toggleAutoExp" title="Auto-save an export file after every finished match">Auto-export: ${autoExport?'On':'Off'}</button>`}
       <button class="btn ghost sm" data-act="exportData">Export</button>
